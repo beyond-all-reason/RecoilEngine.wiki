@@ -1,3 +1,3 @@
-### Spring.GetNanoProjectileParams() -> StartRot, number Speed, number Acceleration.
+### Spring.GetNanoProjectileParams() -> startRot, number speed, number accel.
 
-Gets the rotation params of the nano-building projectile. Speed: deg/s, Acceleration: deg/s2, StartRot: deg.
+Gets the rotation params of the nano-building projectile. speed: deg/s, accel: deg/s2, startRot: deg.
