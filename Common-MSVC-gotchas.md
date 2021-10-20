@@ -8,3 +8,13 @@ Happens on full clean up of the project.
 ## Solution
 
 Copy over unitsync.dll from somewhere else
+
+# Crash in 7zAlloc.c, 7z linker warnings
+
+## The cause
+
+Conflicting 7z symbols from pr-d and spring itself
+
+## W/A
+
+Comment out set(archiveslib pr-7z) in ./tools/pr-downloader/CMakeLists.txt
