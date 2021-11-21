@@ -1,0 +1,26 @@
+# MSVC - x32
+
+## Clone
+`git clone --recursive https://github.com/beyond-all-reason/spring -b BAR105 spring`
+`cd spring`
+`git clone https://github.com/spring/vclibs14/tree/master/lib`
+
+## Dependencies
+* MSVC 2019 community edition, tested, works with almost no issues
+* CMake 3.16 (do not install versions newer than 3.16)
+
+# Env variables
+Add to permanent variables in Windows settings (or [advanced] use script to set them up each time the engine is launched)
+* `set SPRING_DATADIR=<place to where your content root is>`
+* `set SPRING_WRITEDIR=<place to where your content root is>`
+E.g. your spring maps are at `E:\spring\maps`, `<place to where your content root is>` should be `E:\spring`
+
+## Building
+* `cmake-gui .` Pick the build dir separate from the main spring dir (for example `spring/build-msvc-x32`)
+* In the options disable sound (NO_SOUND = ON), disable AI (AI_TYPES = NONE)
+* Press Configure, Generate, Open Project
+* Apply hacks https://github.com/beyond-all-reason/spring/wiki/Common-MSVC-gotchas
+* Build engine-legacy from the projects list, set it startup default
+* Copy *.dll from vclibs14/dll into the builddir (Debug/Release/etc)
+* Copy unitsync.dll from somewhere or just create an empty file in the builddir (Debug/Release/etc)* 
+* Launch the engine right from the debugger (MSVC environment variables (as set from the debugger menu) are broken, use some .bat script to set env variables (in case not set globally) and launch spring.exe
