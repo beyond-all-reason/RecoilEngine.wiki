@@ -16,8 +16,9 @@ Add to permanent variables in Windows settings (or [advanced] use script to set 
 E.g. your spring maps are at `E:\spring\maps`, `<place to where your content root is>` should be `E:\spring`
 
 ## Building
-* `cmake-gui .` Pick the build dir separate from the main spring dir (for example `spring/build-msvc-x32`)
-* In the options disable sound (NO_SOUND = ON), disable AI (AI_TYPES = NONE)
+* `cmake-gui .` choose something like MSVC 2019 (x32)
+* Pick the build dir separate from the main spring dir (for example `spring/build-msvc-x32`)
+* In the options disable sound (`NO_SOUND = ON`), disable AI (`AI_TYPES = NONE`), `BUILD_BITS = 32` (if it's 64 you likely didn't choose MSVC 2019 (x32) two steps above).
 * Press Configure, Generate, Open Project
 * Apply hacks https://github.com/beyond-all-reason/spring/wiki/Common-MSVC-gotchas
 * Build engine-legacy from the projects list, set it startup default
