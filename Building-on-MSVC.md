@@ -14,8 +14,7 @@ Add to permanent variables in Windows settings (or [advanced] use script to set 
 * `set SPRING_DATADIR=<place to where your content root is>`
 * `set SPRING_WRITEDIR=<place to where your content root is>`
 
-_E.g. your spring maps are at `E:\spring\maps`, `<place to where your content root is>` should be `E:\spring`_
-
+_E.g. your spring maps are at `E:\spring\maps`, `<place to where your content root is>` should be `E:\spring`_\
 _Note `set` is only needed if you launch from script, Windows environment variables dialog needs no `set`_
 
 ## Building
