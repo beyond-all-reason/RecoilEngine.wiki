@@ -32,7 +32,7 @@ The output artifacts can be found in a volume linked to the container. Accessibl
 
 ## Develop
 To start a development environment:
-`doker run -it springrts-build dev`
+`docker run -it springrts-build dev`
 
 You will get a bash shell with the spring source code checked out ready to make modifications and compile by typing `make` or `cmake --build .`:
 ```
