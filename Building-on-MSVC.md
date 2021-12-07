@@ -5,7 +5,7 @@
 
 `cd spring`
 
-`git clone https://github.com/spring/vclibs14`
+`git clone https://github.com/spring/vclibs14 vclibs`
 
 ## Dependencies
 * MSVC 2019 community edition, tested, works with almost no issues (2022 is not good, as cmake cant generate project files for it, stick to 2019)
