@@ -8,7 +8,7 @@
 `git clone https://github.com/spring/vclibs14`
 
 ## Dependencies
-* MSVC 2019 community edition, tested, works with almost no issues
+* MSVC 2019 community edition, tested, works with almost no issues (2022 is not good, as cmake cant generate project files for it, stick to 2019)
 * CMake 3.16 (do not install versions newer than 3.16) Link to 3.16.0 https://github.com/Kitware/CMake/releases/tag/v3.16.0
 
 # Env variables
