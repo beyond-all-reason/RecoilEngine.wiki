@@ -21,6 +21,8 @@ _Note `set` is only needed if you launch from script, Windows environment variab
 
 ## Building
 * `cmake-gui .` choose something like MSVC 2019 (x32)
+
+
 * Pick the build dir separate from the main spring dir (for example `spring/build-msvc-x32`)
 * In the options disable sound (`NO_SOUND = ON`), disable AI (`AI_TYPES = NONE`), `BUILD_BITS = 32` (if it's 64 you likely didn't choose MSVC 2019 (x32) two steps above).
 * Press Configure, Generate, Open Project
