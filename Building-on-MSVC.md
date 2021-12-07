@@ -2,12 +2,14 @@
 
 ## Clone
 `git clone --recursive https://github.com/beyond-all-reason/spring -b BAR105 spring`
+
 `cd spring`
-`git clone https://github.com/spring/vclibs14/tree/master/lib`
+
+`git clone https://github.com/spring/vclibs14`
 
 ## Dependencies
 * MSVC 2019 community edition, tested, works with almost no issues
-* CMake 3.16 (do not install versions newer than 3.16)
+* CMake 3.16 (do not install versions newer than 3.16) Link to 3.16.0 https://github.com/Kitware/CMake/releases/tag/v3.16.0
 
 # Env variables
 Add to permanent variables in Windows settings (or [advanced] use script to set them up each time the engine is launched)
