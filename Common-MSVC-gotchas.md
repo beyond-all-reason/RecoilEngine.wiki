@@ -17,4 +17,4 @@ Conflicting 7z symbols from pr-d and spring itself
 
 ## W/A
 
-Comment out set(archiveslib pr-7z) in ./tools/pr-downloader/src/CMakeLists.txt
+Comment out `set(archiveslib pr-7z)` in ./tools/pr-downloader/src/CMakeLists.txt
