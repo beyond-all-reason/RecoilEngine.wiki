@@ -3,7 +3,8 @@
 1. Sync test vs headless on linux with a few barbarian AIs, on a mixed mode map such as Pentos. 
  - Choose a cluster, and update the engine by grabbing the url of the linux build from the releases page (so that wget can download it)
  - In the cluster, run `~/spads/spads_config_bar/python3 spads_config_bar_updater.py -u [engine url from github]`
- - Edit ~/spads/etc/latest_engine_
+ - Edit ~/spads/etc/latest_engine_spads.conf springServer and unitsyncDir parameters
+
 2. Check Chobby, and restarting a skirmish from chobby. To do this, you need to have the following:
  - BYAR-Chobby.sdd and Chobby.sdd checked out into your /data/games folder
  - empty devmode.txt in /data
