@@ -34,10 +34,11 @@
  - Make sure to place the engine to test in `/data/engine/[exact folder name in config-dev.json]`
  - A command line shortcut to your beyond all reason launcher, which will launch chobby in devmode with the new engine:
     `C:\Users\*\AppData\Local\Programs\Beyond-All-Reason\Beyond-All-Reason.exe -c C:\Users\*\AppData\Local\Programs\Beyond-All-Reason\data\config-dev.json`
- - Test starting skirmish
- - Test saving skirmish
- - Test loading skirmish
- - Sync test online in engine testing autohost (usually engine testing 14)
+3. Test starting skirmish
+4. Test saving skirmish
+5. Test loading skirmish
+6. Sync test online in engine testing autohost (usually engine testing 14)
+7. Test that barbarians actually do things
 
 # On release
 1. Update all clusters by shutting down cluster managers
