@@ -1,5 +1,5 @@
 # Pre-release testing
-
+0. Build and release an engine (release is needed so that cluster can easily grab engine)
 1. Sync test vs headless on linux with a few barbarian AIs, on a mixed mode map such as Pentos. 
  - Choose a cluster, and update the engine by grabbing the url of the linux build from the releases page (so that wget can download it)
  - In the cluster, run `~/spads/spads_config_bar/python3 spads_config_bar_updater.py -u [engine url from github]`
