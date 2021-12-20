@@ -30,6 +30,7 @@
     ]
 }
 ```
+ - Make sure to place the engine to test in `/data/engine/[exact folder name in config-dev.json]`
  - A command line shortcut to your beyond all reason launcher, which will launch chobby in devmode with the new engine:
     `C:\Users\*\AppData\Local\Programs\Beyond-All-Reason\Beyond-All-Reason.exe -c C:\Users\*\AppData\Local\Programs\Beyond-All-Reason\data\config-dev.json`
  - Test starting skirmish
