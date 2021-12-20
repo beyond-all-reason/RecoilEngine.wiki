@@ -39,6 +39,8 @@
 5. Test loading skirmish
 6. Sync test online in engine testing autohost (usually engine testing 14)
 7. Test that barbarians actually do things
+8. Look for any visual bugs or artefacts
+9. Scour infolog for unusual warnings
 
 # On release
 1. Update all clusters by shutting down cluster managers
