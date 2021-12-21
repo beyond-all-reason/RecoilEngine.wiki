@@ -116,3 +116,12 @@ So the source code will be cloned into the container and the build will be confi
 In you started the container with a raw `/bin/bash` shell (didn't use `build` or `dev` command) you can start the dev shell manually by running `dev.sh` with the usual arguments.
 
 When working in the development shell you can always start the step scripts manually if needed. But be aware that running e.g. `01_clone.sh` will wipe the `/spring` directory completely and create a clean checkout. So make sure to not lose your changes!
+As some of the steps will modify shell variables all scripts should be sourced (instead of started regularly), e.g. `. /scripts/01.clone.sh`.
+
+## Reconfiguring
+In case you want to switch the configuration inside the development shell you you can run `00_setup.sh <arga>`. 
+
+For example:
+```
+. /scripts/00_setup.sh -p linux-64
+```
