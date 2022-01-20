@@ -7,10 +7,11 @@
 
 ### MSVC - x64
 `git clone https://github.com/spring/vclibs64 vclibs64`
-* Dont change path name of vclibs64 or cmake won´t find the libs
 
 ### MSVC - x32
 `git clone https://github.com/spring/vclibs14 vclibs`
+
+* Dont change path name of vclibs64/vclibs or cmake won´t find the libs
 
 ## Dependencies
 * MSVC 2019 community edition, tested, works with almost no issues (2022 is not good, as cmake cant generate project files for it, stick to 2019)
