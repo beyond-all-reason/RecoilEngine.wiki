@@ -6,6 +6,7 @@
 `cd spring`
 
 `git clone https://github.com/spring/vclibs64 vclibs64`
+* Dont change path name of vclibs64 or cmake won´t find the libs
 
 # MSVC - x32
 
