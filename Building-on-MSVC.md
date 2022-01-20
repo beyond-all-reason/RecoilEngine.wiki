@@ -1,20 +1,15 @@
-# MSVC - x64
+
 
 ## Clone
 `git clone --recursive https://github.com/beyond-all-reason/spring -b BAR105 spring`
 
 `cd spring`
 
+### MSVC - x64
 `git clone https://github.com/spring/vclibs64 vclibs64`
 * Dont change path name of vclibs64 or cmake won´t find the libs
 
-# MSVC - x32
-
-## Clone
-`git clone --recursive https://github.com/beyond-all-reason/spring -b BAR105 spring`
-
-`cd spring`
-
+### MSVC - x32
 `git clone https://github.com/spring/vclibs14 vclibs`
 
 ## Dependencies
