@@ -11,6 +11,10 @@ Copy over unitsync.dll from somewhere else
 
 # Crash in 7zAlloc.c, 7z linker warnings
 
+## Actuality
+
+**No longer relevant** 
+
 ## The cause
 
 Conflicting 7z symbols from pr-d and spring itself
