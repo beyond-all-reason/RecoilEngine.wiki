@@ -1,4 +1,4 @@
-Draft of the changelog is stashed here: https://github.com/beyond-all-reason/spring/issues/117
+Draft of the changelog is stashed here: https://github.com/beyond-all-reason/spring/discussions/171
 
 Here you'll find the different calls available in the BAR engine relatively to the SpringRTS engine calls, available here:
 
