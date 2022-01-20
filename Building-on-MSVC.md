@@ -1,3 +1,12 @@
+# MSVC - x64
+
+## Clone
+`git clone --recursive https://github.com/beyond-all-reason/spring -b BAR105 spring`
+
+`cd spring`
+
+`git clone https://github.com/spring/vclibs64 vclibs64`
+
 # MSVC - x32
 
 ## Clone
