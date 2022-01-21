@@ -4,6 +4,7 @@
 `git clone --recursive https://github.com/beyond-all-reason/spring -b BAR105 spring`
 
 If you cloned before without --recursive, you can apply --recursive with
+
 `git submodule update --init --recursive
 
 `cd spring`
