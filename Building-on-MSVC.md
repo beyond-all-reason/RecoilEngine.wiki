@@ -5,7 +5,7 @@
 
 If you cloned before without --recursive, you can apply --recursive with
 
-`git submodule update --init --recursive
+`git submodule update --init --recursive`
 
 `cd spring`
 
