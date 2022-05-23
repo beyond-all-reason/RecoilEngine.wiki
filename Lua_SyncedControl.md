@@ -22,10 +22,12 @@ return: nil | number absTotalOriginalHeightMapAmountChanged
 
 Example code:
 
-`Spring.SetHeightMapFunc(function()`
-	`for z=0,Game.mapSizeZ, Game.squareSize do`
-		`for x=0,Game.mapSizeX, Game.squareSize do`
-			`Spring.SetHeightMap( x, z, 200 + 20 * math.cos((x + z) / 90) )`
-		`end`
-	`end`
-`end)`
+```
+Spring.SetHeightMapFunc(function()
+	for z=0,Game.mapSizeZ, Game.squareSize do
+		for x=0,Game.mapSizeX, Game.squareSize do
+			Spring.SetHeightMap( x, z, 200 + 20 * math.cos((x + z) / 90) )
+		end
+	end
+end)
+```
