@@ -20,13 +20,15 @@ Restore an area of the original height map to the levels as first read from the 
 Spring.SetOriginalHeightMapFunc( lua_function [, arg1 [, arg2 [, ... ]]] )
 return: nil | number absTotalOriginalHeightMapAmountChanged
 
+Use a custom function to change the original height map. These custom functions have to use special function to apply the changes to the original height map: AddOriginalHeightMap and SetOriginalHeightMap (see the following functions)
+
 Example code:
 
 ```
-Spring.SetHeightMapFunc(function()
+Spring.SetOriginalHeightMapFunc(function()
 	for z=0,Game.mapSizeZ, Game.squareSize do
 		for x=0,Game.mapSizeX, Game.squareSize do
-			Spring.SetHeightMap( x, z, 200 + 20 * math.cos((x + z) / 90) )
+			Spring.SetOriginalHeightMap( x, z, 200 + 20 * math.cos((x + z) / 90) )
 		end
 	end
 end)
