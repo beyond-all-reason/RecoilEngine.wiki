@@ -3,7 +3,7 @@
 
 The original height map represents the correct levels that the map should have if the map has sustained no damage and used by the restore terrain command to determine what the correct level should be.
 
-The following functions are only needed if you want to change the height map *after gadget initialization*. If you change the current height map using normal height map functions during gadget initialization, the engine will commit those changes automatically to the original height map after all gadgets are initialized.
+The following functions are only needed if you want to change the height map **after gadget initialization**. If you change the current height map using normal height map functions during gadget initialization, the engine will commit those changes automatically to the original height map after all gadgets are initialized.
 
 _Note that this does not affect the current height map. You will need to call LevelHeightMap to change the map's current terrain levels._
 
