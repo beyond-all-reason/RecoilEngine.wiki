@@ -5,8 +5,15 @@ The original height map represents the correct levels that the map should have i
 
 _Note that this does not affect the current height map. You will need to call LevelHeightMap to change the map's current terrain levels._
 
+### Spring.AdjustOriginalHeightMap( number x1, number z1 [, number x2, number z2 ], number height )
+
+Adds the given height (which can be negative) the original height map in the specified area.
+
 ### Spring.LevelOriginalHeightMap( number x1, number z1 [, number x2, number z2 ], number height )
 
-Change the map's original height map to a specific value in the specified area.
+Change the original height map to a specific value in the specified area.
 
- 
+### Spring.RevertOriginalHeightMap( number x1, number z1 [, number x2, number z2 ], number origFactor )
+
+Restore an area of the original height map to the levels as first read from the map file.
+
