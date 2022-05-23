@@ -17,7 +17,7 @@ Change the original height map to a specific value in the specified area.
 
 Restore an area of the original height map to the levels as first read from the map file.
 
-Spring.SetOriginalHeightMapFunc( lua_function [, arg1 [, arg2 [, ... ]]] )
+### Spring.SetOriginalHeightMapFunc( lua_function [, arg1 [, arg2 [, ... ]]] )
 return: nil | number absTotalOriginalHeightMapAmountChanged
 
 Use a custom function to change the original height map. These custom functions have to use special function to apply the changes to the original height map: AddOriginalHeightMap and SetOriginalHeightMap (see the following functions)
