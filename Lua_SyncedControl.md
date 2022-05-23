@@ -17,3 +17,15 @@ Change the original height map to a specific value in the specified area.
 
 Restore an area of the original height map to the levels as first read from the map file.
 
+Spring.SetOriginalHeightMapFunc( lua_function [, arg1 [, arg2 [, ... ]]] )
+return: nil | number absTotalOriginalHeightMapAmountChanged
+
+Example code:
+
+`Spring.SetHeightMapFunc(function()`
+	`for z=0,Game.mapSizeZ, Game.squareSize do`
+		`for x=0,Game.mapSizeX, Game.squareSize do`
+			`Spring.SetHeightMap( x, z, 200 + 20 * math.cos((x + z) / 90) )`
+		`end`
+	`end`
+`end)`
