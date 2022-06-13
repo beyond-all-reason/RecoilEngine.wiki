@@ -4,7 +4,7 @@ The synchronised code in Spring Engine is deterministic. Therefore certain consi
 
 ## SSE Instructions
 
-Do not use the recipricol functions: Intel specified a maximum error guarantee, which allowed them to use more efficient methods in later processors, but that can result in different results at the bit level.
+Do not use the recipricol functions: Intel specified a maximum error guarantee, which allowed them to use make adjustments depending on the needs of each processor family, but that can result in different results at the bit level.
 
 As a result, do not use the following SSE functions:
 
