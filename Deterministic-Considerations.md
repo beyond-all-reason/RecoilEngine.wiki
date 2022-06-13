@@ -8,7 +8,10 @@ Do not use the recipricol functions: Intel specified a maximum error guarantee, 
 
 As a result, do not use the following SSE functions:
 
-> _mm_rcp_ps
-> _mm_rcp_ss
-> _mm_rsqrt_ps
-> _mm_rsqrt_ss
+> _mm_rcp_ps()
+
+> _mm_rcp_ss()
+
+> _mm_rsqrt_ps()
+
+> _mm_rsqrt_ss()
