@@ -81,7 +81,7 @@ Both commands can be configured with these arguments:
 | -f | \<empty\> | CXXFLAGS and CFLAGS flags for gcc
 | -s | 1 | Enable stripping of symbols from artifacts
 | -z | | Enable generation ccache debug data in /ccache_dbg
-
+| -p | linux-64/windows-64 | Which target platform to setup build for
 
 ## Building (command `run`)
 
