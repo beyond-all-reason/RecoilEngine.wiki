@@ -1,5 +1,3 @@
-# Determinism In Spring Engine
-
 The synchronised code in Spring Engine is deterministic. Therefore certain considerations must be observed when working in these areas of code.
 
 ## Multi-threading
