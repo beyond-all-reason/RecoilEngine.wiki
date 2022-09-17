@@ -10,7 +10,7 @@ VBO is simply an array of interleaved data. Interleaved means that data of diffe
 
 ## What types of VBO exist:
 Two main types of VBO are vertex buffer and index buffer. Vertex buffer holds vertex data, index buffer holds indices used to form triangles. One canonical example is rectangle. Rectangles have 4 vertices, but since GPU draws with triangles, rectangle needs to broken down into triangles. In this case triangles are specified as list of indices referencing vertex buffer to render the rectangle:
-![image](https://user-images.githubusercontent.com/1476261/190870336-5385552d-4158-49e0-a46a-7e3a087c819e.png)
+![image](https://user-images.githubusercontent.com/1476261/190873309-d0daccb7-8b62-4b1a-bc98-1315527707e5.png)
 P.S. Note the use of index buffer is optional, you can skip it, but you will have to duplicate vertex data instead to produce the same two triangles, which is often not desired, especially if you have big geometry.
 
 One additional more advanced type of VBO is instance buffer. Unlike vertex VBO, which defines per-vertex data, instance VBO defines per instance (per shape) data. For example you might want to draw exactly the same complex shape N times in N different places, this is where instancing makes sense. You can read more here: https://learnopengl.com/Advanced-OpenGL/Instancing
