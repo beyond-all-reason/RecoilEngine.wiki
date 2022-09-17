@@ -24,7 +24,7 @@ VAO serves as glue to tie together various VBOs above, description of their type
 ![image](https://user-images.githubusercontent.com/1476261/190870766-de1d625b-5658-4436-ac80-79bb60c85192.png)
 There can be up to 16 input attributes, this number is shared between vertex attributes(mandatory most of the time) and instance attributes (optional).
 
-# How to use VBO and VAO in BAR105
+# VBO and VAO creation
 
 ```
 local someVAO = gl.GetVAO() --get empty VAO
@@ -52,12 +52,10 @@ someVAO:AttachVertexBuffer(vertVBO) --note vertVBO and instVBO were created with
 someVAO:AttachInstanceBuffer(instVBO)
 someVAO:AttachIndexBuffer(indxVBO)
 -- only one attachment of certain type can be made. E.g. you can't attach two vertex buffers.
+```
 
-
-
-
-
-
+## Drawing with VAOs
+```
 ---somewhere in widget:Draw...()
 
 -- draw WITHOUT index buffer (index buffer is not needed and won't be used if attached)
@@ -70,5 +68,4 @@ shader:Deactivate()
 shader:Activate() --yes, you need a shader. No, without shader you won't see a pixel
 someVAO:DrawElements(GL.TRIANGLES, numberOfIndices, indexOfFirstIndex, numberOfInstances, baseVertex) --GL.TRIANGLES means every 3 element in index buffer are used to index into vertex buffer to output a triangle. Besides GL.TRIANGLES you can draw with points, lines, stripes, and tons of other stuff. See https://docs.gl/gl4/glDrawElements , the rest of options are optional and mostly self descriptive
 shader:Deactivate()
-
 ```
