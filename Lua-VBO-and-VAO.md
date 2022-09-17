@@ -16,7 +16,7 @@ P.S. Note the use of index buffer is optional, you can skip it, but you will hav
 One additional more advanced type of VBO is instance buffer. Unlike vertex VBO, which defines per-vertex data, instance VBO defines per instance (per shape) data. For example you might want to draw exactly the same complex shape N times in N different places, this is where instancing makes sense. You can read more here: https://learnopengl.com/Advanced-OpenGL/Instancing
 
 As said in BAR105 spring instancing is done by means of instance buffer (alternative implementations are possible by out of scope of this basic tutorial):
-![image](https://user-images.githubusercontent.com/1476261/190870561-0dcb2e1f-aa54-44c3-a571-923fe855ef5a.png)
+![image](https://user-images.githubusercontent.com/1476261/190873338-d76a3f90-96ff-4701-8b5e-ce14883ad44d.png)
 Here in the example we use instance buffer to offset instances of rectangle in screen space, other possibilities exist too: rotate, re-color, etc.
 
 ## What is VAO
