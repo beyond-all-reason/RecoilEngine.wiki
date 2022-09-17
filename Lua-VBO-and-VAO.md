@@ -109,3 +109,13 @@ gl.UseShader(someShader) --yes, you need a shader. No, without shader you won't 
 someVAO:DrawElements(GL.TRIANGLES, numberOfIndices, indexOfFirstIndex, numberOfInstances, baseVertex) --GL.TRIANGLES means every 3 element in index buffer are used to index into vertex buffer to output a triangle. Besides GL.TRIANGLES you can draw with points, lines, stripes, and tons of other stuff. See https://docs.gl/gl4/glDrawElements , the rest of options are optional and mostly self descriptive
 gl.UseShader(0)
 ```
+
+# TODO (advanced topics of VBOs)
+## Binding of engine models vertex and index buffers
+## Getting engine instance data for units, features, unitdefs, featuredefs
+## Getting transformation matrices of projectiles
+## Custom UBO and SSBO
+## Debug: DumpDefinition() and Download()
+# TODO (advanced topics of VAOs)
+## Units, Features, UnitDefs, FeatureDefs batch draw submissions
+## Slightly tangential - engine uniforms
