@@ -2,7 +2,7 @@
 ## What is VBO/VAO
 Read excellent intro here: https://learnopengl.com/Getting-started/Hello-Triangle
 
-TLDR: it's a modern and most performant way of loading geometry attributes like position, color, normal vector, texture coordinates, etc to GPU for rendering.
+TLDR: it's a modern and most performant way of loading geometry attributes like position, color, normal vector, texture coordinates and generally any attribute you need to GPU for rendering.
 
 ## What is VBO?
 VBO is simply an array of interleaved data. Interleaved means that data of different types go one after another forming an element. After the first element comes second element structured in the same way, etc. See:
