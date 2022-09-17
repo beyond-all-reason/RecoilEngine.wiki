@@ -42,7 +42,6 @@ vertVBO:Define(1000, { --someVBO is created to hold 1000 "elements", see pics ab
 
 instVBO:Define(2, { --reserve space for 2 elements of the type described below
      {id = 2, name = "posBias", size = 4}, -- posBias is 4 floats attribute of id = 2, note that ids here and ids of vertVBO cannot duplicate. We will use it to offset instances in space
-     {id = 3, name = "euler", size = 3}, -- euler is 3 floats attribute of id = 3, note that ids here and ids of vertVBO cannot duplicate. We will use it to rotate our shape in space according to three Euler angles.
 })
 
 indxVBO:Define(2000, GL.UNSIGNED_INT) --defines index buffer with capacity of 2000 elements of type unsigned integer (32 bit integer), other possibilities for type are GL.UNSIGNED_SHORT and GL.UNSIGNED_BYTE, representing 16 bit and 8 bit unsigned integers respectively. If no type is given GL.UNSIGNED_SHORT is the default) - it makes sense as it allows to index 65534 vertices and occupies only 2 bytes per one index.
@@ -53,6 +52,47 @@ someVAO:AttachInstanceBuffer(instVBO)
 someVAO:AttachIndexBuffer(indxVBO)
 -- only one attachment of certain type can be made. E.g. you can't attach two vertex buffers.
 ```
+
+## Uploading VBO data to VBOs
+Now we have VBOs structure defined. Time to upload some useful data, that will later be used to draw stuff.
+```
+local vertexData = {
+    -- element #1
+    0, 0, 0, 1, --this goes into "pos"
+    127, 0, 0, --this goes into "color"
+    -- element #2
+    1, 1, 1, 1, --this goes into "pos"
+    127, 127, 0, --this goes into "color"
+    -- element #3
+    1, 0, 0, 1, --this goes into "pos"
+    127, 127, 127, --this goes into "color"
+   -- etc
+}
+vertVBO:Upload(vertexData)
+
+local instanceData = {
+    -- element #1
+    100, 100, 0, 1, --this goes into "posBias"
+    -- element #2
+    100, 200, 0, 1, --this goes into "posBias"
+    -- element #3
+    200, 100, 0, 1, --this goes into "posBias"
+   -- etc
+}
+instVBO:Upload(instanceData)
+
+local indexData = {
+    0, 1, 2, --one triangle
+    1, 2, 3, --second triangle
+    -- etc
+}
+indxVBO:Upload(indexData)
+```
+Here I'm showing very basic upload use. All data is uploaded in one go. This is recommended on initial upload or in case your data is static.
+Upload() has tons of options to upload only selected attribute, do partial upload, etc:
+Upload(tableData, optionalAttribIdx, optionalElementOffset, optionalLuaStartIndex, optionalLuaFinishIndex).
+Ask for extended description when you master basic upload!
+
 
 ## Drawing with VAOs
 ```
