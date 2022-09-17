@@ -118,4 +118,4 @@ gl.UseShader(0)
 ## Debug: DumpDefinition() and Download()
 # TODO (advanced topics of VAOs)
 ## Units, Features, UnitDefs, FeatureDefs batch draw submissions
-## Slightly tangential - engine uniforms
+# TODO Slightly tangential - engine uniforms
