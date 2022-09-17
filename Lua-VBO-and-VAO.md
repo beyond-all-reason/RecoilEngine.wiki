@@ -22,3 +22,53 @@ Here in the example we use instance buffer to offset instances of rectangle in s
 ## What is VAO
 VAO serves as glue to tie together various VBOs above, description of their type, description of what each individual attribute inside each VBO means: name, size, type, etc. VAO allows one to define attributes completely flexible. Usually you want something like position, color, texture coordinates, but you can absolutely skip each one and supply whatever information you need. Below the schematic of what VAO is to VBOs:
 ![image](https://user-images.githubusercontent.com/1476261/190870766-de1d625b-5658-4436-ac80-79bb60c85192.png)
+There can be up to 16 input attributes, this number is shared between vertex attributes(mandatory most of the time) and instance attributes (optional).
+
+# How to use VBO and VAO in BAR105
+
+```
+local someVAO = gl.GetVAO() --get empty VAO
+
+local vertVBO = gl.GetVBO(GL.ARRAY_BUFFER, true) --empty VBO, "GL.ARRAY_BUFFER" means it's either vertex or instance buffer, "true" means this buffer will be optimized by GL driver for frequent updates. Here by the variable name you can guess it's supposed to be vertex buffer
+
+local instVBO = gl.GetVBO(GL.ARRAY_BUFFER, true) --empty VBO, "GL.ARRAY_BUFFER" means it's either vertex or instance buffer, "true" means this buffer will be optimized by GL driver for frequent updates. Here by the variable name you can guess it's supposed to be instance buffer
+
+local indxVBO = gl.GetVBO(GL.ELEMENT_ARRAY_BUFFER, false) -- empty index buffer, not going to be frequently updated ("false").
+
+vertVBO:Define(1000, { --someVBO is created to hold 1000 "elements", see pics above what element is. If suddenly the number of elements exceeds 1000, the buffer will not accept new data, "someVBO" will need to be remand and rebound to VAO
+    {id = 0, name = "pos", size = 4}, -- "pos" attribute will hold 4 floats (float is the default type, if "type" is not specified). "id" in the shader must be 0
+    {id = 1, name = "color", type=GL.UNSIGNED_BYTE, normalized = true, size = 3}, -- "color" is represented by 3 unsigned bytes (values from 0 to 255), values are normalized (in this case divided by 255 to get float inside shader). "id" in the shader must be 1. This can be useful to hold RGB data.
+})
+
+instVBO:Define(2, { --reserve space for 2 elements of the type described below
+     {id = 2, name = "posBias", size = 4}, -- posBias is 4 floats attribute of id = 2, note that ids here and ids of vertVBO cannot duplicate. We will use it to offset instances in space
+     {id = 3, name = "euler", size = 3}, -- euler is 3 floats attribute of id = 3, note that ids here and ids of vertVBO cannot duplicate. We will use it to rotate our shape in space according to three Euler angles.
+})
+
+indxVBO:Define(2000, GL.UNSIGNED_INT) --defines index buffer with capacity of 2000 elements of type unsigned integer (32 bit integer), other possibilities for type are GL.UNSIGNED_SHORT and GL.UNSIGNED_BYTE, representing 16 bit and 8 bit unsigned integers respectively. If no type is given GL.UNSIGNED_SHORT is the default) - it makes sense as it allows to index 65534 vertices and occupies only 2 bytes per one index.
+
+--here we attach (glue) VBOs into VAO. Note in theory you can use (and I use sometimes) completely empty VAO (no attached buffers), but most often you will want to attach (and create before) at least vertex buffer.
+someVAO:AttachVertexBuffer(vertVBO) --note vertVBO and instVBO were created with the same command (except for definition), the only way to tell apart instance buffer from vertex buffer is to see what command was used to attach the VBO to the VAO.
+someVAO:AttachInstanceBuffer(instVBO)
+someVAO:AttachIndexBuffer(indxVBO)
+-- only one attachment of certain type can be made. E.g. you can't attach two vertex buffers.
+
+
+
+
+
+
+---somewhere in widget:Draw...()
+
+-- draw WITHOUT index buffer (index buffer is not needed and won't be used if attached)
+shader:Activate() --yes, you need a shader. No, without shader you won't see a pixel
+someVAO:DrawArrays(GL.TRIANGLES, numberOfElements, firstElementIndex, numberOfInstances, firstInstanceIndex) --GL.TRIANGLES means every 3 element in vertex buffer are used to output a triangle. Besides GL.TRIANGLES you can draw with points, lines, stripes, and tons of other stuff. See https://docs.gl/gl4/glDrawArrays , the rest of options are optional and self descriptive
+shader:Deactivate()
+
+
+-- draw WITH index buffer (index buffer must be attached to VAO)
+shader:Activate() --yes, you need a shader. No, without shader you won't see a pixel
+someVAO:DrawElements(GL.TRIANGLES, numberOfIndices, indexOfFirstIndex, numberOfInstances, baseVertex) --GL.TRIANGLES means every 3 element in index buffer are used to index into vertex buffer to output a triangle. Besides GL.TRIANGLES you can draw with points, lines, stripes, and tons of other stuff. See https://docs.gl/gl4/glDrawElements , the rest of options are optional and mostly self descriptive
+shader:Deactivate()
+
+```
