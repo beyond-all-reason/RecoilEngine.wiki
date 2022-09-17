@@ -99,13 +99,13 @@ Ask for extended description when you master basic upload!
 ---somewhere in widget:Draw...()
 
 -- draw WITHOUT index buffer (index buffer is not needed and won't be used if attached)
-shader:Activate() --yes, you need a shader. No, without shader you won't see a pixel
+gl.UseShader(someShader) --yes, you need a shader. No, without shader you won't see a pixel
 someVAO:DrawArrays(GL.TRIANGLES, numberOfElements, firstElementIndex, numberOfInstances, firstInstanceIndex) --GL.TRIANGLES means every 3 element in vertex buffer are used to output a triangle. Besides GL.TRIANGLES you can draw with points, lines, stripes, and tons of other stuff. See https://docs.gl/gl4/glDrawArrays , the rest of options are optional and self descriptive
-shader:Deactivate()
+gl.UseShader(0)
 
 
 -- draw WITH index buffer (index buffer must be attached to VAO)
-shader:Activate() --yes, you need a shader. No, without shader you won't see a pixel
+gl.UseShader(someShader) --yes, you need a shader. No, without shader you won't see a pixel
 someVAO:DrawElements(GL.TRIANGLES, numberOfIndices, indexOfFirstIndex, numberOfInstances, baseVertex) --GL.TRIANGLES means every 3 element in index buffer are used to index into vertex buffer to output a triangle. Besides GL.TRIANGLES you can draw with points, lines, stripes, and tons of other stuff. See https://docs.gl/gl4/glDrawElements , the rest of options are optional and mostly self descriptive
-shader:Deactivate()
+gl.UseShader(0)
 ```
