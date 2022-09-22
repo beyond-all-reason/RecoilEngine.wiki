@@ -112,8 +112,8 @@ Fast unoptimized debug Linux shared libraries build with Clang and generation of
 cmake \
 	-DCMAKE_TOOLCHAIN_FILE="../toolchain/clang_x86_64-pc-linux-gnu.cmake" \
 	-DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
-	-DCMAKE_CXX_FLAGS_DEBUG="-O1 -g -fdiagnostics-color=always" \
-	-DCMAKE_C_FLAGS_DEBUG="-O1 -g -fdiagnostics-color=always" \
+	-DCMAKE_CXX_FLAGS_DEBUG="-O1 -g -fcolor-diagnostics" \
+	-DCMAKE_C_FLAGS_DEBUG="-O1 -g -fcolor-diagnostics" \
 	-DCMAKE_BUILD_TYPE=DEBUG \
 	-DDEBUG_MAX_WARNINGS=OFF \
 	-DAI_TYPES=NATIVE \
