@@ -1,6 +1,3 @@
-Developing spring engine
-========================
-
 https://github.com/beyond-all-reason/spring/tree/BAR105/docker-build/scripts is the source of truth and best reference to figure out how to invoke and configure things.
 
 Compilation
