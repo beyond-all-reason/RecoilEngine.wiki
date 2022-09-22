@@ -5,7 +5,7 @@ Compilation
 
 It's arguable that compilation of spring for both Linux and Windows is just easier from Linux. So, we will only describe compilation on Linux.
 - Windows: There is [WSL](https://docs.microsoft.com/en-us/windows/wsl/) and it works great.
-- Linux: To not have to install all the dev dependencies, compilers etc in the base system, and for compatibility, you can use [distrobox](https://github.com/89luca89/distrobox) and develop there. It's fine to do it without that, but it's just very convenient.
+- Linux: To not have to install all the dev dependencies, compilers etc directly in the base system, and for compatibility, you can use [distrobox](https://github.com/89luca89/distrobox) and develop there. It's fine to do it without that, but it's just very convenient.
 
 You should use Debian based system to compile spring. For Linux stable builds, Debian Stable is fine, for anything else, Debian Unstable can be also fine, you might also just try some flavor of Ubunut, e.g 20.04, 22.04 etc.
 
