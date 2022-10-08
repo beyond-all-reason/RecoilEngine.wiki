@@ -23,7 +23,7 @@ If you cloned before without --recursive, you can apply --recursive with
 * CMake 3.16 (do not install versions newer than 3.16.4) Link to 3.16.8 https://github.com/Kitware/CMake/releases/tag/v3.16.8
 * Tested with 3.16.8 from https://cmake.org/files/v3.16/
 * Cmake 3.24.2 tested to work after 2022.09.15 resolving an ASM_MASM error in cmake project generation.
-* As a result of the ASM_MASM error, CMake versions 3.17 through to 3.23 probably won't work.
+* As a result of the ASM_MASM error, CMake versions 3.17 through to (and including) 3.23 probably won't work.
 
 # Env variables
 Add to permanent variables in Windows settings (or [advanced] use script to set them up each time the engine is launched)
