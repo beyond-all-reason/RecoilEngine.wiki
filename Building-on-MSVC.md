@@ -16,7 +16,7 @@ If you cloned before without --recursive, you can apply --recursive with
 * Dont change path name of vclibs64 or cmake won´t find the libs
 
 ## Dependencies
-* MSVC 2022 community edition, tested, works with almost no issues
+* MSVC 2022 community edition, tested, works with almost no issues. Download and install here: https://visualstudio.microsoft.com/vs/community/
 * CMake Any recent version should suffice, this one for example https://github.com/Kitware/CMake/releases/tag/v3.23.4
 
 # Env variables
