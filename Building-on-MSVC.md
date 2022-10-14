@@ -28,7 +28,7 @@ _E.g. your spring maps are at `E:\spring\maps`, `<place to where your content ro
 _Note `set` is only needed if you launch from script, Windows environment variables dialog needs no `set`_
 
 ## Building
-* `cmake-gui .` choose MSVC / x64
+* `cmake-gui .` choose MSVC 2022 / x64
 
 
 * Pick the build dir separate from the main spring dir (for example `spring/build-msvc`)
