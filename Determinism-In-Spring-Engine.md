@@ -9,7 +9,9 @@ There are a few programming practices that should be observed in the engine simu
 
 This example will risk a desync:
 
-`DoSomething(GetRNG(), GetRNG());`
+```
+DoSomething(GetRNG(), GetRNG());
+```
 
 Instead do this:
 
