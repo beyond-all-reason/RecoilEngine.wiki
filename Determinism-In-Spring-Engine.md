@@ -1,5 +1,24 @@
 The synchronised code in Spring Engine is deterministic. Therefore certain considerations must be observed when working in these areas of code.
 
+## General Programming
+
+There are a few programming practices that should be observed in the engine simulation code to help avoid introducing desyncs.
+
+* Use the Spring provide RNG function.
+* Do not call functions as arguments to other functions - the order of the calls are not guaranteed. Instead, call them before the function and store the return value in a local variable.
+
+This example will risk a desync:
+
+`DoSomething(GetRNG(), GetRNG());`
+
+Instead do this:
+
+```
+int firstNumber = GetRNG();
+int secondNumber = GetRNG();
+DoSomething(firstNumber, secondNumber);
+```
+
 ## Multi-threading
 
 Multi-threading parts of the engine may offer the opportunity for better performance; however, there are several situations that can cause the engine to desync. So avoid the following:
