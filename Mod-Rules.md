@@ -5,8 +5,8 @@ Mod Rules can be used to configure the behaviour of the engine. As they get adde
 * `int movement.unitQuadPositionUpdateRate` use to control the rate in sim frames that a unit's position in the quad grid is updated. A lower number will increase CPU load, but increase accuracy of collision detection. `Default = 3`
 * `bool system.enableSmoothMesh` use to enable/disable the SmoothGroundMesh, often used to help aircraft navigate drastic changes in terrain. `Default = true`
 * `int flankingBonus.defaultMode` use to specify the method of flanking bonus to apply for units. Set to zero to deactivate flanking bonus. `default = 1`
-* `float flankingBonus.defaultMax` use to specify the maximum damage bonus used by the flanking bonus. `default = 1.9`
-* `float flankingBonus.defaultMin` use to specify the minimum damage bonus used by the flanking bonus. `default = 0.9`
+* `float flankingBonus.defaultMax` use to specify the maximum damage bonus used by the flanking bonus (unless overriden at unit def level.) `default = 1.9`
+* `float flankingBonus.defaultMin` use to specify the minimum damage bonus used by the flanking bonus (unless overriden at unit def level.) `default = 0.9`
 
 Mod Rules for bugging purposes:
 
