@@ -1,4 +1,4 @@
-# Engine Setting Config File (SpringSettings.cfg)
+# Engine Settings Config File (SpringSettings.cfg)
 
 This configration file is used to configure the non-simulation aspects of the engine. (For Simulation Configure see Mod Rules)
 
