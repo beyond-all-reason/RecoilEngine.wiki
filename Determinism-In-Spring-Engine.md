@@ -43,3 +43,10 @@ As a result, do not use the following SSE functions:
 > _mm_rsqrt_ps()
 
 > _mm_rsqrt_ss()
+
+
+## FPU (x87)
+
+The engine uses the strepflop library to setup all FPU-related CPU-bound hardware to ensure that regardless of whether a compiler has used SSE or FPU, general floating point calculations will conform to IEEE754. This is important because most third party libraries are pre-compiled to use the FPU rather than SSE.
+
+The engine also checks multiple times in each sim frame that the FPU options are correct.
