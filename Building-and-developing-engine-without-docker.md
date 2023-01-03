@@ -16,7 +16,7 @@ This instruction was tested on Debian based system and Arch, but it should also 
 Compilers, basic utilities, and helpful for developing:
 
 ```
-sudo apt-get install -y cmake g++ ccache ninja-build mingw-w64 clang lld git clangd socat python3-pip
+sudo apt-get install -y cmake g++ ccache ninja-build clang lld git clangd socat python3-pip g++-mingw-w64-x86-64-posix
 sudo pip install compdb
 ```
 
