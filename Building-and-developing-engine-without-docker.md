@@ -7,9 +7,11 @@ It's arguable that compilation of spring for both Linux and Windows is just easi
 - Windows: There is [WSL](https://docs.microsoft.com/en-us/windows/wsl/) and it works great.
 - Linux: To not have to install all the dev dependencies, compilers etc directly in the base system, and for compatibility, you can use [distrobox](https://github.com/89luca89/distrobox) and develop there. It's fine to do it without that, but it's just very convenient.
 
-You should use Debian based system to compile spring. For Linux stable builds, Debian Stable is fine, for anything else, Debian Unstable can be also fine, you might also just try some flavor of Ubunut, e.g 20.04, 22.04 etc.
+This instruction was tested on Debian based system and Arch, but it should also work on all other Linux distributions once you figure out the list of packages to install.
 
 ### Install system dependencies
+
+#### Debian based systems
 
 Compilers, basic utilities, and helpful for developing:
 
@@ -21,9 +23,31 @@ sudo pip install compdb
 Spring engine dependencies
 
 ```
-sudo apt-get install -y doxygen libsdl2-dev default-jdk libdevil-dev valgrind libcurl4-openssl-dev \
+sudo apt-get install -y doxygen libsdl2-dev libdevil-dev libcurl4-openssl-dev \
   p7zip-full libopenal-dev libogg-dev libvorbis-dev libunwind-dev libfreetype-dev libglew-dev \
-  libminizip-dev libfontconfig-dev libjsoncpp-dev liblua5.1-0-dev libzip-dev libboost-test-dev
+  libminizip-dev libfontconfig-dev libjsoncpp-dev
+```
+
+#### Arch
+
+Compilers, basic utilities, and helpful for developing (except for mingw cross compiler that is instelled for Debian based distros):
+
+```
+sudo pacman -S base-devel cmake ccache git openssh ninja lld socat clang python-pip
+sudo pip install compdb
+```
+
+Spring engine dependencies
+
+```
+sudo pacman -S curl sdl2 devil p7zip openal libogg libvorbis libunwind freetype2 glew \
+  minizip fontconfig jsoncpp
+```
+
+And to make sure that openal has some functioning sound backend:
+
+```
+sudo pacman -S libpulse
 ```
 
 ### Fetch source
