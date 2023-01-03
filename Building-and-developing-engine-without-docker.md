@@ -16,7 +16,8 @@ This instruction was tested on Debian based system and Arch, but it should also 
 Compilers, basic utilities, and helpful for developing:
 
 ```
-sudo apt-get install -y cmake g++ ccache ninja-build clang lld git clangd socat python3-pip g++-mingw-w64-x86-64-posix
+sudo apt-get install -y cmake g++ ccache ninja-build clang lld git clangd socat \
+  python3-pip g++-mingw-w64-x86-64-posix
 sudo pip install compdb
 ```
 
@@ -24,8 +25,8 @@ Spring engine dependencies
 
 ```
 sudo apt-get install -y doxygen libsdl2-dev libdevil-dev libcurl4-openssl-dev \
-  p7zip-full libopenal-dev libogg-dev libvorbis-dev libunwind-dev libfreetype-dev libglew-dev \
-  libminizip-dev libfontconfig-dev libjsoncpp-dev
+  p7zip-full libopenal-dev libogg-dev libvorbis-dev libunwind-dev libfreetype-dev \
+  libglew-dev libminizip-dev libfontconfig-dev libjsoncpp-dev
 ```
 
 #### Arch
