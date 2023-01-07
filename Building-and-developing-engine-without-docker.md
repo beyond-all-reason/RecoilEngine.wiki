@@ -59,8 +59,6 @@ cd spring
 git submodule update --init --recursive
 # for windows compilation
 git clone https://github.com/beyond-all-reason/mingwlibs64.git mingwlibs64
-# for linux static build
-git clone https://github.com/beyond-all-reason/spring-static-libs.git -b 18.04 spring-static-libs
 ```
 
 ### Compilation
@@ -165,65 +163,6 @@ cmake \
 	-DINSTALL_PORTABLE=ON \
 	-DCMAKE_INSTALL_PREFIX:PATH=install \
 	-GNinja ..
-```
-
-The longest, most awful one, and the most brittle one: release with debug info *static* libraries Linux build with GCC:
-```
-cmake \
-	-DCMAKE_TOOLCHAIN_FILE="../toolchain/gcc_x86_64-pc-linux-gnu.cmake" \
-	-DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
-	-DCMAKE_CXX_FLAGS_RELWITHDEBINFO="-O3 -g -DNDEBUG -fdiagnostics-color=always" \
-	-DCMAKE_C_FLAGS_RELWITHDEBINFO="-O3 -g -DNDEBUG -fdiagnostics-color=always" \
-	-DCMAKE_BUILD_TYPE=RELWITHDEBINFO \
-	-DAI_TYPES=NATIVE \
-	-DINSTALL_PORTABLE=ON \
-	-DBINDIR:PATH=./ \
-	-DLIBDIR:PATH=./ \
-	-DDATADIR:PATH=./ \
-	-DCMAKE_INSTALL_PREFIX=install \
-	-DPREFER_STATIC_LIBS:BOOL=1 \
-	-DCMAKE_USE_RELATIVE_PATHS:BOOL=1 \
-	-DOGG_INCLUDE_DIR:PATH=$(pwd)/../spring-static-libs/include \
-	-DOGG_LIBRARY=$(pwd)/../spring-static-libs/lib/libogg.a \
-	-DMINIZIP_INCLUDE_DIR:PATH=$(pwd)/../spring-static-libs/include \
-	-DMINIZIP_LIBRARY=$(pwd)/../spring-static-libs/lib/libminizip.a \
-	-DLZMA_LIBRARY=$(pwd)/../spring-static-libs/lib/liblzma.a \
-	-DLIBUUID_LIBRARY=$(pwd)/../spring-static-libs/lib/libuuid.a \
-	-DVORBIS_INCLUDE_DIR:PATH=$(pwd)/../spring-static-libs/include \
-	-DVORBISENC_LIBRARY=$(pwd)/../spring-static-libs/lib/libvorbisenc.a \
-	-DVORBISFILE_LIBRARY=$(pwd)/../spring-static-libs/lib/libvorbisfile.a \
-	-DVORBIS_LIBRARY=$(pwd)/../spring-static-libs/lib/libvorbis.a \
-	-DIL_IL_HEADER:PATH=$(pwd)/../spring-static-libs/include/IL/il.h \
-	-DIL_INCLUDE_DIR:PATH=$(pwd)/../spring-static-libs/include \
-	-DIL_IL_LIBRARY:PATH=$(pwd)/../spring-static-libs/lib/libIL.a \
-	-DIL_LIBRARIES:PATH=$(pwd)/../spring-static-libs/lib/libIL.a \
-	-DILU_LIBRARIES:PATH=$(pwd)/../spring-static-libs/lib/libILU.a \
-	-DGIF_LIBRARY:PATH=$(pwd)/../spring-static-libs/lib/libgif.a \
-	-DGIF_INCLUDE_DIR:PATH=$(pwd)/../spring-static-libs/include \
-	-DPNG_PNG_INCLUDE_DIR:PATH=$(pwd)/../spring-static-libs/include \
-	-DPNG_LIBRARY_RELEASE:PATH=$(pwd)/../spring-static-libs/lib/libpng.a \
-	-DJPEG_INCLUDE_DIR:PATH=$(pwd)/../spring-static-libs/include \
-	-DJPEG_LIBRARY:PATH=$(pwd)/../spring-static-libs/lib/libjpeg.a \
-	-DTIFF_INCLUDE_DIR:PATH=$(pwd)/../spring-static-libs/include \
-	-DTIFF_LIBRARY_RELEASE:PATH=$(pwd)/../spring-static-libs/lib/libtiff.a \
-	-DZLIB_INCLUDE_DIR:PATH=$(pwd)/../spring-static-libs/include \
-	-DZLIB_LIBRARY_RELEASE:PATH=$(pwd)/../spring-static-libs/lib/libz.a \
-	-DGLEW_INCLUDE_DIR:PATH=$(pwd)/../spring-static-libs/include \
-	-DGLEW_LIBRARIES:PATH=$(pwd)/../spring-static-libs/lib/libGLEW.a \
-	-DLIBUNWIND_INCLUDE_DIRS:PATH=$(pwd)/../spring-static-libs/include \
-	-DLIBUNWIND_LIBRARY:PATH=$(pwd)/../spring-static-libs/lib/libunwind.a \
-	-DCURL_INCLUDE_DIR:PATH=$(pwd)/../spring-static-libs/include \
-	-DCURL_LIBRARY:PATH="$(pwd)/../spring-static-libs/lib/libcurl.a;$(pwd)/../spring-static-libs/lib/libnghttp2.a" \
-	-DOPENSSL_INCLUDE_DIR:PATH=$(pwd)/../spring-static-libs/include \
-	-DOPENSSL_SSL_LIBRARY:PATH=$(pwd)/../spring-static-libs/lib/libssl.a \
-	-DOPENSSL_CRYPTO_LIBRARY:PATH=$(pwd)/../spring-static-libs/lib/libcrypto.a \
-	-DVORBIS_INCLUDE_DIR:PATH=$(pwd)/../spring-static-libs/include \
-	-DVORBISENC_LIBRARY:PATH=$(pwd)/../spring-static-libs/lib/libvorbisenc.a \
-	-DVORBISFILE_LIBRARY:PATH=$(pwd)/../spring-static-libs/lib/libvorbisfile.a \
-	-DVORBIS_LIBRARY:PATH=$(pwd)/../spring-static-libs/lib/libvorbis.a \
-	-DFREETYPE_LIBRARY:PATH="/usr/lib/x86_64-linux-gnu/libfreetype.a;/usr/lib/x86_64-linux-gnu/libbrotlidec.a;/usr/lib/x86_64-linux-gnu/libbrotlicommon.a" \
-	-G Ninja \
-	..
 ```
 
 ----
