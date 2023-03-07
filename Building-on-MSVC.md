@@ -39,7 +39,7 @@ _Note `set` is only needed if you launch from script, Windows environment variab
 * Set source code to the cloned spring repository.
 * Pick the build dir separate from the main spring dir (for example `spring/build-msvc`)
 * In the options disable AI (`AI_TYPES = NONE`).
-* Ensure that `MINGWLIBS` points to the cloned vclibs64 repository.
+* Ensure that `MINGWLIBS` points to the cloned vclibs64 repository (it should already be set correct if vclibs64 was cloned to spring).
 * Under Tools, press Configure, then press Generate.
 * Go to the build directory and open the project file Spring.sln.
 * Find engine-legacy in the the projects list and set it to be the Startup Project
