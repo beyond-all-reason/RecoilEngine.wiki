@@ -3,14 +3,19 @@
 ## Clone
 `git clone --recursive https://github.com/beyond-all-reason/spring -b BAR105 spring`
 
-`cd spring`
-
 If you cloned before without --recursive, you can apply --recursive with
+
+`cd spring`
 
 `git submodule update --init --recursive`
 
 
 ### MSVC - x64
+
+Once spring is cloned.
+
+`cd spring` (if not already in the spring directory)
+
 `git clone https://github.com/beyond-all-reason/vclibs64 vclibs64`
 
 * Dont change path name of vclibs64 or cmake won´t find the libs
