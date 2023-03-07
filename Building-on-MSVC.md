@@ -35,12 +35,12 @@ _E.g. your spring maps are at `E:\spring\maps`, `<place to where your content ro
 _Note `set` is only needed if you launch from script, Windows environment variables dialog needs no `set`_
 
 ## Building
-* Launch cmake with `cmake-gui .` choose MSVC 2022 / x64
+* Launch cmake with `cmake-gui .`
 * Set source code to the cloned spring repository.
 * Pick the build dir separate from the main spring dir (for example `spring/build-msvc`)
 * In the options disable AI (`AI_TYPES = NONE`).
 * Ensure that `MINGWLIBS` points to the cloned vclibs64 repository (it should already be set correct if vclibs64 was cloned to spring).
-* Under Tools, press Configure, then press Generate.
+* Under Tools, press Configure, choose MSVC 2022 / x64 when asked, then press Generate.
 * Go to the build directory and open the project file Spring.sln.
 * Find engine-legacy in the the projects list and set it to be the Startup Project
 * Build the project in MSVC
