@@ -1,4 +1,4 @@
-Welcome to the Spring-BAR engine wiki!
+Welcome to the Recoil RTS engine wiki!
 
 Spring-BAR engine (proper name is yet to be found) is a continuation and significant extension of the original [Spring RTS engine version 105.0](https://github.com/spring/spring/tree/105.0)
 
