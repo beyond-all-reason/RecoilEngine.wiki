@@ -2,14 +2,12 @@
 There is a docker image available that is based on Ubuntu being able to compile the engine. The image can be used as a one-shot command to compile the engine and provide the artifacts by a docker volume but it can also be used as a development environment.
 
 ## Docker Image
-There are two ways to obtain the docker image.
+Build your own container image (might take a while):
 
-1. Checkout the repository, change into the directory `docker-build` and build the image yourself using the command: `docker build -t springrts-build .`. Additional arguments can be passed to configure the image creation process (see below).
+1. Checkout the repository, change into the directory `docker-build` and build the image yourself using the command: `./init_container.sh`. Additional arguments can be passed to configure the image creation process (see below).
 
-2. The image is also available on Docker Hub: https://hub.docker.com/repository/docker/verybadsoldier/springrts-build. It will be auto-downloaded if you use it in regular docker commands like `docker run verybadsoldier/springrts-build:latest build`. So you can replace the image name with `verybadsoldier/springrts-build:latest` in all docker commands described below.
-The image on Docker Hub might not be updated at all times but we try to keep it up-to-date as good as possible.
+2. When building the image the following arguments are available **(outdated info, UPDATE)**:
 
-When building the image the following arguments are available:
 | Parameter|      Default |  Description |
 |:----------:|:-------------:|:------|
 | mxe_version |  02852a7b690aa411ce2a2089deea25a7292a33d6 | Version of MXE to use. This can be a commit hash but also a tag or branch name  |
@@ -21,9 +19,12 @@ When building the image the following arguments are available:
 
 ## Building
 
-To build branch `BAR105` from `https://github.com/beyond-all-reason/Beyond-All-Reason` (default values) run this command:
+To build branch `BAR105` from `https://github.com/beyond-all-reason/spring` (default values) run this command:
 ```
-docker run -it springrts-build build
+cd docker-build
+./init_container.sh #if not done before
+./build.sh -p linux-64
+./build.sh -p windows-64
 ```
 
 The output artifacts can be found in a volume linked to the container. Accessible e.g. via the Docker Desktop application.
