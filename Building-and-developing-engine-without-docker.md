@@ -3,13 +3,15 @@ https://github.com/beyond-all-reason/spring/tree/BAR105/docker-build/scripts is 
 Compilation
 -----------
 
-It's arguable that compilation of spring for both Linux and Windows is just easier from Linux. So, we will only describe compilation on Linux.
+It's arguable that compilation of Recoil for both Linux and Windows is just easier from Linux. So, we will only describe compilation on Linux.
 - Windows: There is [WSL](https://docs.microsoft.com/en-us/windows/wsl/) and it works great.
 - Linux: To not have to install all the dev dependencies, compilers etc directly in the base system, and for compatibility, you can use [distrobox](https://github.com/89luca89/distrobox) and develop there. It's fine to do it without that, but it's just very convenient.
 
 This instruction was tested on Debian based system and Arch, but it should also work on all other Linux distributions once you figure out the list of packages to install.
 
 ### Install system dependencies
+
+**⚠️ Note:** When you build this way *for Linux*, you are linking to shared system libraries, so you have to ensure that your system has fresh enough versions of them. For example we depend on Curl ≥ 7.85, which was released on August 31 2022. If you are using old distribution version as your main system, look into [distrobox](https://github.com/89luca89/distrobox) for development.
 
 #### Debian based systems
 
@@ -21,7 +23,7 @@ sudo apt-get install -y cmake g++ ccache ninja-build clang lld git clangd socat 
 sudo pip install compdb
 ```
 
-Spring engine dependencies
+Recoil engine dependencies
 
 ```
 sudo apt-get install -y doxygen libsdl2-dev libdevil-dev libcurl4-openssl-dev \
@@ -38,7 +40,7 @@ sudo pacman -S base-devel cmake ccache git openssh ninja lld socat clang python-
 sudo pip install compdb
 ```
 
-Spring engine dependencies
+Recoil engine dependencies
 
 ```
 sudo pacman -S curl sdl2 devil p7zip openal libogg libvorbis libunwind freetype2 glew \
