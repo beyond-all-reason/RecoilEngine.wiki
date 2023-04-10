@@ -45,6 +45,18 @@ Build directory: /spring/build
 <springdev> root@e0d3fbe4fffd:/spring/build$ _
 ```
 
+## Troubleshooting Build Errors
+
+### - Running docker as non-root user
+If the  ```./init_container.sh``` step fails with *permission denied*, make sure to [run docker as a non-root user](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user).
+
+### - Out of memory; signal killed terminated program
+
+If running in a virtual machine and the ```./build.sh``` command exists with a ```killed signal terminated``` error, make sure the virtual machine has at least 12GB of memory.
+
+### - Delete artifacts on build failure
+If a build fails for any reason, make sure to delete the docker artifacts before trying to run the ```./build.sh``` command again.
+
 
 # General
 The image is based on Ubuntu 18.04 so created Linux binaries are runnable on that version and later. Windows binaries are build using a MXE cross-compile environment.
