@@ -6,6 +6,7 @@ There are a few programming practices that should be observed in the engine simu
 
 * Use the Spring provide RNG function.
 * Use only stable sorting algorithms i.e. a sorting algorithm that maintains the relative order of the items with equal sort keys.
+* Avoid relying on sort of order of strings - different locales can have different sort orders.
 * Do not call functions as arguments to other functions - the order of the calls are not guaranteed. Instead, call them before the function and store the return value in a local variable.
 
 This example will risk a desync:
