@@ -1,4 +1,4 @@
-The synchronised code in Spring Engine is deterministic. Therefore certain considerations must be observed when working in these areas of code.
+The synchronised code in the Recoil Engine is deterministic. Therefore certain considerations must be observed when working in these areas of code.
 
 ## General Programming
 
