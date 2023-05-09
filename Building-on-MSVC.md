@@ -27,7 +27,9 @@ Once spring is cloned.
 # Windows Environmental variables
 Env variables can be used to avoid copying potentially large maps and games folders into the same folder as the build sizes grow with prod.
 
-Add to environmental variables in Windows settings (or [advanced] use script to set them up each time the engine is launched)
+The easiest way is using the debug launcher found at https://github.com/beyond-all-reason/bar_debug_launcher
+
+or you can add to environmental variables in Windows settings (or [advanced] use script to set them up each time the engine is launched)
 In Powershell cmd 
 * `set SPRING_DATADIR=<place to where your content root is>`
 * `set SPRING_WRITEDIR=<place to where your content root is>`
