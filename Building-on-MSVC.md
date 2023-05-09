@@ -24,10 +24,11 @@ Once spring is cloned.
 * MSVC 2022 community edition, tested, works with almost no issues. Download and install here: https://visualstudio.microsoft.com/vs/community/
 * CMake Any recent version should suffice, this one for example https://github.com/Kitware/CMake/releases/tag/v3.23.4
 
-# Env variables
-Env variables can be used to avoid copying potentially large maps and games folders into the same folder as the build products.
+# Windows Environmental variables
+Env variables can be used to avoid copying potentially large maps and games folders into the same folder as the build sizes grow with prod.
 
-Add to permanent variables in Windows settings (or [advanced] use script to set them up each time the engine is launched)
+Add to environmental variables in Windows settings (or [advanced] use script to set them up each time the engine is launched)
+In Powershell cmd 
 * `set SPRING_DATADIR=<place to where your content root is>`
 * `set SPRING_WRITEDIR=<place to where your content root is>`
 
