@@ -42,6 +42,7 @@ _Note `set` is only needed if you launch from script, Windows environment variab
 * Set source code to the cloned spring repository.
 * Pick the build dir separate from the main spring dir (for example `spring/build-msvc`)
 * In the generated configuration project variables change AI(`AI_TYPES = ALL`) to (`AI_TYPES = NONE`).
+* delete the cmake cache.
 * Ensure that `MINGWLIBS` points to the cloned vclibs64 repository (it should already be set correct if vclibs64 was cloned to spring).
 * Under Tools, press Configure, choose MSVC 2022 / x64 when asked, then press Generate.
 * Go to the build directory and open the project file Spring.sln.
