@@ -24,6 +24,8 @@ Also you need :
 
 https://github.com/beyond-all-reason/BARbarIAn
 
+https://www.vulkan.org/
+
 ## VCPkg
 
 ./vcpkg install jsoncpp
