@@ -20,6 +20,10 @@ Once spring is cloned.
 
 * Dont change path name of vclibs64 or cmake won´t find the libs
 
+Also you need :
+
+https://github.com/beyond-all-reason/BARbarIAn
+
 ## Dependencies
 * MSVC 2022 community edition, tested, works with almost no issues. Download and install here: https://visualstudio.microsoft.com/vs/community/
 * CMake Any recent version should suffice, this one for example https://github.com/Kitware/CMake/releases/tag/v3.23.4
