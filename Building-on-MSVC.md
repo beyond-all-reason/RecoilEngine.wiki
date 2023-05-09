@@ -24,6 +24,19 @@ Also you need :
 
 https://github.com/beyond-all-reason/BARbarIAn
 
+## VCPkg
+
+./vcpkg install jsoncpp
+./vcpkg install minizip
+
+the main command for setting up vcpkg for handing env vars within cmake for downloadable libraries is :
+
+cmake -B ../spring -S . -DCMAKE_TOOLCHAIN_FILE=../vcpkg/scripts/buildsystems/vcpkg.cmake
+
+Inside the ./spring folder
+
+This is for local initialization of vcpkg. Maybe someone could help me get the docker container running?
+
 ## Dependencies
 * MSVC 2022 community edition, tested, works with almost no issues. Download and install here: https://visualstudio.microsoft.com/vs/community/
 * CMake Any recent version should suffice, this one for example https://github.com/Kitware/CMake/releases/tag/v3.23.4
