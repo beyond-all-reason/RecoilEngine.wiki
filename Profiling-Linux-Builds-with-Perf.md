@@ -22,27 +22,42 @@ Often you will need sudo permissions to perform this capture. perf will warn you
 
 Example command:
 
-`sudo perf record --pid=3140530 --freq=1000 -o spring-dedicated_6cg_lag1.perfoutput -g --call-graph dwarf`
+`sudo perf record --pid=3140530 --freq=1000 -o spring-dedicated_6cg_lag1.perfoutput --stat -g --call-graph dwarf`
 
 Arguments:
 
-* --pid= the process id for spring-dedicated
+* --pid= the process id for spring-dedicated, can pass multiple pids comma separated list
 * --freq= the number of samples per second to take
 * -o the name of the output file, if you dont name it, it will overwrite previous captures
-* -g enable call graphs
-* --call-graph dwarf : the format of the call graphs. I am unsure if 'fp' or 'dwarf' is the correct argument here. 
+* -g enable call graphs (this is implied by below)
+* --stat Record per-thread event counts. Use it with perf report -T to
+* --call-graph dwarf : the format of the call graphs. I am unsure if 'fp' or 'dwarf' is the correct argument here, but it seems like dwarf is better. 
+
+```
+
+               When "dwarf" recording is used, perf also records (user) stack dump
+               when sampled.  Default size of the stack dump is 8192 (bytes).
+               User can change the size by passing the size after comma like
+               "--call-graph dwarf,4096".
+               When "fp" recording is used, perf tries to save stack enties
+               up to the number specified in sysctl.kernel.perf_event_max_stack
+               by default.  User can change the number by passing it after comma
+               like "--call-graph fp,32".
+```
 
 ## Stop the profiler:
 
 Press CTRL+C to stop the profiler, or send it a SIGTERM signal from code, if you are doing this automatically 
 
-## Displaying the results
+## Displaying the results in a browsable format:
 
-`sudo perf report -i spring-dedicated_6cg_lag1.perfoutput`
+`sudo perf report -i spring-dedicated_6cg_lag1.perfoutput `
 
 Use the '+' key on your keyboard to expand call graphs within perf
 
+Drawing a full-on call graph:
 
+`sudo perf report -T -i spring-dedicated_6cg_lag1.perfoutput `
 
 
 
