@@ -127,7 +127,7 @@ cmake \
 	-DBINDIR:PATH=./ \
 	-DLIBDIR:PATH=./ \
 	-DDATADIR:PATH=./ \
-	-DCMAKE_INSTALL_PREFIX=install \
+	-DCMAKE_INSTALL_PREFIX="$(pwd)/install" \
 	-G Ninja \
 	..
 ```
@@ -147,7 +147,7 @@ cmake \
 	-DBINDIR:PATH=./ \
 	-DLIBDIR:PATH=./ \
 	-DDATADIR:PATH=./ \
-	-DCMAKE_INSTALL_PREFIX=install \
+	-DCMAKE_INSTALL_PREFIX="$(pwd)/install" \
 	-DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
 	-G Ninja \
 	..
@@ -163,7 +163,7 @@ cmake \
 	-DCMAKE_C_FLAGS_RELWITHDEBINFO="-O3 -g1 -DNDEBUG -fdiagnostics-color=always" \
 	-DAI_TYPES=NATIVE \
 	-DINSTALL_PORTABLE=ON \
-	-DCMAKE_INSTALL_PREFIX:PATH=install \
+	-DCMAKE_INSTALL_PREFIX:PATH="$(pwd)/install" \
 	-GNinja ..
 ```
 
