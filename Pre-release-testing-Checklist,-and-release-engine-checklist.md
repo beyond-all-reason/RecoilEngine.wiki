@@ -113,14 +113,14 @@ The message should contain:
 # Release
 
 0. Verify all the bug reports from testers and ensure that **all** of the graphics configurations were tested.
-1. Prepare engine release announcement message with promo team.
-2. Update all clusters by shutting down cluster managers
+1. Prepare engine release announcement message with promo team. Announce in #spads lobby channel to all hosts with "!say Engine update coming in, this lobby will close after the game is finished, please restart your clients after to update".
+2. Update all clusters by shutting down cluster managers, by typing !quit into #spads lobby channel. This will exit all managers and non-ingame instances, as well as tell running instances to exit once their games are over.
 3. Update their engine and configs with:
 
    ```
    $ ~/spads/spads_config_bar/python3 spads_config_bar_updater.py -c -u [engine url from github]
    ```
-4. Restart AU, US, EU and EU1 clusters
+4. Restart AU, US, EU and EU1 clusters via ~/spads/etc/spads_cluster_launcher.sh
 5. Update debug symbols for engine on [stacktrace translator](https://github.com/beyond-all-reason/stacktrace_translator) 
    ```
    $ python update_debug_symbols.py [windows debug symbol.tgz url]
