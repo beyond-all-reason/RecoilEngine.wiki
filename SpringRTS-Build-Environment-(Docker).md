@@ -17,6 +17,14 @@ Build your own container image (might take a while):
 
 # Quickstart
 
+## Preparation
+```
+git clone https://github.com/beyond-all-reason/spring
+cd spring
+https://github.com/beyond-all-reason/spring
+git submodule init && git submodule update
+git submodule update --init --recursive
+```
 ## Building
 
 To build branch `BAR105` from `https://github.com/beyond-all-reason/spring` (default values) run this command:
