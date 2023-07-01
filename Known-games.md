@@ -12,4 +12,3 @@ Because the list at springrts wiki is unreliable and I want to know where to sen
 ### unsure if alive
 * https://github.com/spring1944/spring1944
 * https://github.com/azaremoth/cursed
-* https://github.com/SpringMCLegacy/SpringMCLegacy
