@@ -22,7 +22,7 @@ Often you will need sudo permissions to perform this capture. perf will warn you
 
 Example command:
 
-`sudo perf record --pid=3140530 --freq=1000 -m 10M -o spring-dedicated_6cg_lag1.perfoutput --stat -g --call-graph dwarf`
+`sudo perf record --pid=3140530 --freq=1000 -m 10M -o spring-dedicated_6cg_lag1.perfoutput --stat -g --call-graph dwarf -e cpu-cycles`
 
 Arguments:
 
@@ -33,6 +33,7 @@ Arguments:
 * -o the name of the output file, if you dont name it, it will overwrite previous captures
 * -g enable call graphs (this is implied by below)
 * --stat Record per-thread event counts. Use it with perf report -T to
+* -e eventtype1,eventtype2 - a comma separated list of events to record. A list of supported events on your system can be found with `perf list`. Typically, we recommend hardware events like cpu-cycles, cache-misses, and branch-misses. Be aware, the more events you specify, the more data you'll save on disk.
 * --call-graph dwarf : the format of the call graphs. I am unsure if 'fp' or 'dwarf' is the correct argument here, but it seems like dwarf is better. 
 
 ```
@@ -51,6 +52,14 @@ Arguments:
 
 Press CTRL+C to stop the profiler, or send it a SIGTERM signal from code, if you are doing this automatically 
 
+## Displaying the results in hostpot
+1. build or install hotspot following steps here: https://github.com/KDAB/hotspot#getting-hotspot
+2. run hotspot via `$ hotspot`
+3. open the perf data file you saved from `perf record`
+4. Enjoy! Example ui:
+![image](https://github.com/beyond-all-reason/spring/assets/8520801/ad278744-9aca-44bf-ac71-2830611f56d3)
+
+
 ## Displaying the results in a browsable format:
 
 `sudo perf report -i spring-dedicated_6cg_lag1.perfoutput `
@@ -60,11 +69,6 @@ Use the '+' key on your keyboard to expand call graphs within perf
 Drawing a full-on call graph:
 
 `sudo perf report -T -i spring-dedicated_6cg_lag1.perfoutput `
-
-
-
-
-
 
 
 
