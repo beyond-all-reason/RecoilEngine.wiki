@@ -22,12 +22,14 @@ Often you will need sudo permissions to perform this capture. perf will warn you
 
 Example command:
 
-`sudo perf record --pid=3140530 --freq=1000 -o spring-dedicated_6cg_lag1.perfoutput --stat -g --call-graph dwarf`
+`sudo perf record --pid=3140530 --freq=1000 -m 10M -o spring-dedicated_6cg_lag1.perfoutput --stat -g --call-graph dwarf`
 
 Arguments:
 
-* --pid= the process id for spring-dedicated, can pass multiple pids comma separated list
-* --freq= the number of samples per second to take
+* --pid= the process id for spring-dedicated, can pass multiple pids comma separated list. This will sample every thread of the given process.
+* --tid= the thread id of an individual thread you wish to sample (rather than the whole process).
+* --freq= the number of samples per second to take. For higher frequencies or on slower machines, you can set the -m flag to increase perf's memory.
+* -m (# | #M) - number of mmap data pages OR size specification with appended unit character. This memory (I think) acts as a buffer of perf samples before they're written to disk.
 * -o the name of the output file, if you dont name it, it will overwrite previous captures
 * -g enable call graphs (this is implied by below)
 * --stat Record per-thread event counts. Use it with perf report -T to
