@@ -11,7 +11,9 @@ This instruction was tested on Debian based system and Arch, but it should also 
 
 ### Install system dependencies
 
+
 **⚠️ Note:** When you build this way *for Linux*, you are linking to shared system libraries, so you have to ensure that your system has fresh enough versions of them. For example we depend on Curl ≥ 7.86, which was released on Oct 26 2022. If you are using old distribution version as your main system, look into [distrobox](https://github.com/89luca89/distrobox) for development.
+An incorrect version of curl will probably error with a `undefined reference to curl_easy_header(void*, char const*, unsigned long, unsigned int, int, curl_header**)`.
 
 #### Debian based systems
 
