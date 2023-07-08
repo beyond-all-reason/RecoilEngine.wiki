@@ -34,6 +34,10 @@ cd docker-build
 ./build.sh -p linux-64
 ./build.sh -p windows-64
 ```
+A more complex example (see parameters section):
+```
+./build.sh -p linux-64 -t RELWITHDEBINFO -C -DTRACY_ENABLE=1 -k
+```
 
 
 The output artifacts can be found in a volume linked to the container. Accessible e.g. via the Docker Desktop application.
@@ -93,19 +97,25 @@ Both commands can be configured with these arguments:
 
 | Parameter|      Default |  Description |
 |:----------:|:-------------:|:------|
-| -b |  BAR105 | The branch to build from the spring project |
-| -u |  https://github.com/beyond-all-reason/spring     | URL to a Spring Git repository |
-| -a | https://github.com/beyond-all-reason |  Prefix for the URLs used to clone auxiliary repos.  The following URL will e.g. be cloned: https://github.com/beyond-all-reason/BARbarIAn |
-| -d | 0 | Dummy mode: to not actually clone or compile but just produce zero-size artifacts
-| -e | 1 | Enable ccache
-| -c | \<empty\> | Configures gcc's `-march` and `-mtune`flag
-| -r | -O3 -g -DNDEBUG | CXX flags for RELWITHDEBINFO config
-| -f | \<empty\> | CXXFLAGS and CFLAGS flags for gcc
-| -s | 1 | Enable stripping of symbols from artifacts
-| -z | | Enable generation ccache debug data in /ccache_dbg
 | -p | windows-64 | Which target platform to setup build for (use "linux-64" or "windows-64")
 | -t | RELWITHDEBINFO | Build type: RELWITHDEBINFO (default), DEBUG, RELEASE, PROFILE
-| -o | | Disable headless and dedicated builds, default off
+| -C | \<empty\> | additional cmake flags. eg. `-C -DTRACY_ENABLE=1`. Multiple flags can be passed by specifying the flag multiple times.
+| -k | false | whether to pack and publish artifacts to the ${buildfolder}/publish dir.
+| -s | 1 | Enable stripping of symbols from artifacts
+|:----------:|:-------------:|:------|
+| -b |  BAR105 | The branch to build from the spring project. Only relevant if you set `-l` to false |
+| -u |  https://github.com/beyond-all-reason/spring     | URL to a Spring Git repository. Only relevant if you set `-l` to false |
+| -a | https://github.com/beyond-all-reason |  Prefix for the URLs used to clone auxiliary repos.  The following URL will e.g. be cloned: https://github.com/beyond-all-reason/BARbarIAn |
+|:----------:|:-------------:|:------|
+| -c | \<empty\> | Configures gcc's `-march` and `-mtune`flag
+| -d | 0 | Dummy mode: to not actually clone or compile but just produce zero-size artifacts
+| -e | 1 | Enable ccache
+| -f | \<empty\> | CXXFLAGS and CFLAGS flags for gcc
+| -l | true | whether this build is a local build. If false, artifacts will be published and repo branch will be cloned out.
+| -o | false | Disable headless and dedicated builds, default off
+| -r | depends on built type | CXX flags override for selected build type
+| -w | true | suppress outdated container warning
+| -z | false | Enable generation ccache debug data in /ccache_dbg
 
 ## Building (command `run`)
 
