@@ -3,7 +3,7 @@ Because the list at springrts wiki is unreliable and I want to know where and wh
 ### alive (current engine version)
 * https://github.com/ZeroK-RTS/Zero-K (1821)
 * https://github.com/beyond-all-reason/Beyond-All-Reason (1821)
-* https://github.com/SplinterFaction/SplinterFaction (?)
+* https://github.com/SplinterFaction/SplinterFaction (1821)
 * https://github.com/FluidPlay/TAP (1775)
 * https://github.com/springraaar/metal_factions (1774)
 * https://github.com/techannihilation/TA (1810)
