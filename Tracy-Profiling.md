@@ -14,5 +14,10 @@
 
 6. Hit Start in the BAR Debug launcher
 
+![image](https://github.com/beyond-all-reason/spring/assets/109391/dfa95d82-f132-4f86-b1db-f4d532340ba7)
+
 7. Launch Tracy.exe, and hit connect. If it throws an instrumentation error, connect again. 
 
+![image](https://github.com/beyond-all-reason/spring/assets/109391/830e5c6e-b37f-48ab-9adc-cc297cefff46)
+
+8. Analyze profile. 
