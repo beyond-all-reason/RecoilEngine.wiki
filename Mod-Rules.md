@@ -9,7 +9,7 @@ Mod Rules can be used to configure the behaviour of the simulation systems withi
 * `float flankingBonus.defaultMin` use to specify the minimum damage bonus used by the flanking bonus (unless overriden at unit def level.) `default = 0.9`
 * `int system.quadFieldQuadSizeInElmos` use to adjust the size (in Elmos) of the quads used for grouping objects for collision detection. Objects get registered in all quads they overlap, so you want to avoid making the quads too small. Also, the collision queries have to assess all unique units that come up in all quads that overlap a collision query area, so the larger the quad size the more unwanted objects that will have to be checked. `default = 128`
 
-Mod Rules for debugging purposes: (removed in next engine release after 1821)
+Mod Rules for debugging purposes: *(removed in next engine release after 1821)*
 
 * `bool system.pfForceSingleThreaded` use to force pathing system to send pathing requests single threaded. This is for debugging purposes. `Default = false`
 * `bool system.pfForceUpdateSingleThreaded` use to force pathing vertex updates to be processed single threaded. This is for debugging purposes. `Default = false`
