@@ -9,7 +9,7 @@
    Release is needed so that cluster can easily grab engine.
 
    - Trigger "Build engine (Docker)" GitHub Actions workflow
-   - Trigger "Release Engine" workflow, and use the workflow run ID from the previous build action
+   - Trigger "Release Engine" workflow after the above finishes, which will automatically use the result of that build
 
 2. Set up engine testing host. Devs only. 
 
