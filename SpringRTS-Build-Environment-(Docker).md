@@ -1,54 +1,93 @@
 # Introduction
-There is a docker image available that is based on Ubuntu being able to compile the engine. The image can be used as a one-shot command to compile the engine and provide the artifacts by a docker volume but it can also be used as a development environment.
 
-## Docker Image
-Build your own container image (might take a while):
-
-1. Checkout the repository, change into the directory `docker-build` and build the image yourself using the command: `./init_container.sh`. Additional arguments can be passed to configure the image creation process (see below).
-
-2. When building the image the following arguments are available **(outdated info, UPDATE)**:
-
-| Parameter|      Default |  Description |
-|:----------:|:-------------:|:------|
-| mxe_version |  02852a7b690aa411ce2a2089deea25a7292a33d6 | Version of MXE to use. This can be a commit hash but also a tag or branch name  |
-| mxe_gcc |  gcc11 | Defines which gcc plugin to use in MXE |
-| cmake_version |  3.16.* | Defines a CMake version string to be used when installing CMake via `pip`   |
-| ccache_version |  v4.5.1 | Version of ccache to use. This can be a commit hash but also a tag or branch name   |
+A docker image based on Ubuntu is available to build the engine and provide artifacts without need to set up [the compilation toolchain](https://github.com/beyond-all-reason/spring/wiki/Building-and-developing-engine-without-docker). Alternatively, the image can also be used as a development environment. There is no need to know how to use Docker to compile the engine, as convenient helper scripts are provided for this use case.
 
 # Quickstart
 
-## Preparation
-```
-git clone https://github.com/beyond-all-reason/spring
-cd spring
-https://github.com/beyond-all-reason/spring
-git submodule init && git submodule update
-git submodule update --init --recursive
-```
-## Building
+## Prerequisites
 
-To build branch `BAR105` from `https://github.com/beyond-all-reason/spring` (default values) run this command:
-```
+- A Linux environment with [Docker Engine](https://docs.docker.com/engine/install/) installed (only Server is required, Desktop is optional).
+- A local copy of the repository or of your fork.
+
+On Windows, use [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) to get a Ubuntu environment, and then follow the instructions to install [Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/). If using WSL, you want to clone the repository on the Linux file system (`/` from WSL, `\\wsl$\Ubuntu\` from Windows) and NOT the Windows file system (`/mnt/c/` from WSL, `C:\` from Windows) as access to the Windows file system from WSL is extremely slow and will completely hinder compilation.
+
+After the prerequisites are met, go to the appropriate section depending on your use case:
+
+- [Building / Compiling](#building--compiling)
+- [Development environment](#development-environment)
+
+## Building / Compiling
+
+The `docker-build` directory contains the Dockerfile along with helper scripts.
+
+### First compilation
+
+To compile the engine for the first time:
+
+```sh
 cd docker-build
-./init_container.sh #if not done before
-./build.sh -p linux-64
-./build.sh -p windows-64
+./init_container.sh      # one-time setup, initializes the container
+./build.sh               # compiles a build targeting Windows users
+./build.sh -p linux-64   # compiles a build targeting Linux users
 ```
-A more complex example (see parameters section):
+
+This will take a long time. After the compilation is done, the build artifacts will be located at `<local repository>/build-<platform>-<build type>/install`. For example, when using the default `./build.sh` command, which targets Windows: `<local repository>/build-windows-64-RELWITHDEBINFO/install`
+
+Note that `./build.sh` allows to customize the build parameters passed to the Docker image. For example:
 ```
 ./build.sh -p linux-64 -t RELWITHDEBINFO -C -DTRACY_ENABLE=1 -k
 ```
+See [Parameters](#parameters) below for full details on how to tweak build flags.
 
+### Recompiling
 
-The output artifacts can be found in a volume linked to the container. Accessible e.g. via the Docker Desktop application.
+After making changes in the repository (or switching to another branch, etc.), you can recompile by re-running `./build.sh`. Recompilations are much faster as the compilation cache is stored locally.
 
+Note that `./init_container.sh` does not need to be run again, `./build.sh` will automatically detect if the container image is outdated and will tell you to run `./init_container.sh` again when needed.
 
+### Automatically using latest build in game
 
-## Develop
-To start a development environment:
-`docker run -it springrts-build dev`
+With the build artifacts located in `<local repository>/build-<platform>-<build type>/install`, it is possible to automatically make them available in your local game environment by creating a symbolic link that points to it under `<game directory>/data/engine/local-build`.
+
+After the symbolic link has been created, the latest locally compiled engine build will always be available to use with the game.
+
+For example, on Linux:
+
+```sh
+ln -s "<local-repository>/build-linux-64-RELWITHDEBINFO/install" "<game-directory>/data/engine/local-build"
+```
+
+On WSL, you want to do the symbolic link from the Windows side, via Powershell as administrator:
+
+```powershell
+New-Item -ItemType SymbolicLink -Name "<game directory>/data/engine/local-build" -Target "\\wsl$\Ubuntu\<path-to-repository>\build-windows-64-RELWITHDEBINFO\install"
+```
+
+Or CMD as administrator:
+
+```cmd
+mklink /D "<game directory>/data/engine/local-build" "\\wsl$\Ubuntu\<path-to-repository>\build-windows-64-RELWITHDEBINFO\install"
+```
+
+## Development environment
+
+The `docker-build` directory contains the Dockerfile along with helper scripts.
+
+### Build the container
+
+```sh
+cd docker-build
+./init_container.sh      # one-time setup, initializes the container
+```
+
+### Start the container
+
+```
+docker run -it springrts-build dev
+```
 
 You will get a bash shell with the spring source code checked out ready to make modifications and compile by typing `make` or `cmake --build .`:
+
 ```
 ----------------------------------------------
 SpringRTS development environment has been set up successfully
@@ -58,42 +97,46 @@ Build directory: /spring/build
 <springdev> root@e0d3fbe4fffd:/spring/build$ _
 ```
 
-## Troubleshooting Build Errors
+# Troubleshooting build errors
 
-### - Running docker as non-root user
+### Running docker as non-root user
 If the  ```./init_container.sh``` step fails with *permission denied*, make sure to [run docker as a non-root user](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user).
 
-### - Out of memory; signal killed terminated program
+### Out of memory; signal killed terminated program
 
-If running in a virtual machine and the ```./build.sh``` command exists with a ```killed signal terminated``` error, make sure the virtual machine has at least 12GB of memory.
+If running in a virtual machine and the ```./build.sh``` command exits with a ```killed signal terminated``` error, make sure the virtual machine has at least 12GB of memory.
 
-### - Delete artifacts on build failure
+### Delete artifacts on build failure
 If a build fails for any reason, make sure to delete the docker artifacts before trying to run the ```./build.sh``` command again.
 
+# Docker image details
 
-# General
-The image is based on Ubuntu 18.04 so created Linux binaries are runnable on that version and later. Windows binaries are build using a MXE cross-compile environment.
+The image is based on Ubuntu 18.04 so created Linux binaries are runnable on that version and later. Windows binaries are built using a MXE cross-compile environment.
 
 The image utilizes `ccache` to speedup consecutive compilation processes. It is recommended to reuse the cache data in different containers by configuring the ccache volume accordingly.
 
-The image can be used with different commands that are described below:
-1. `build`
-2. `dev`
-3. `shell` (just open a bash shell)
+## Building the container
 
-The build process consists of multiple steps. Each step is represented by a shell script and they are run consecutively:
+If building yourself via `docker build`, the following arguments are available **(outdated info, UPDATE)**:
 
-1. `00_setup.sh`
-2. `01_clone.sh`
-3. `02_configure.sh`
-4. `04_fill_portable_dir_linux-64.sh`and `04_fill_portable_dir_windows-64.sh`
-5. `05_fill_debugsymbol_dir.sh`
-6. `06_fill_build_options_file.sh`
-7. `07_pack_build_artifacts.sh`
-8. `08_copy_to_publish_dir.sh`
+| Parameter|      Default |  Description |
+|:----------:|:-------------:|:------|
+| mxe_version |  02852a7b690aa411ce2a2089deea25a7292a33d6 | Version of MXE to use. This can be a commit hash but also a tag or branch name  |
+| mxe_gcc |  gcc11 | Defines which gcc plugin to use in MXE |
+| cmake_version |  3.16.* | Defines a CMake version string to be used when installing CMake via `pip`   |
+| ccache_version |  v4.5.1 | Version of ccache to use. This can be a commit hash but also a tag or branch name   |
 
-## Parameters
-Both commands can be configured with these arguments:
+## Commands available
+
+The container can be used with the following commands:
+
+1. [`build`](#build-command)
+2. [`dev`](#dev-command)
+3. [`shell`](#shell-command)
+
+### Parameters
+
+Both `build` and `run` commands can be configured with:
 
 | Parameter|      Default |  Description |
 |:----------:|:-------------:|:------|
@@ -117,43 +160,59 @@ Both commands can be configured with these arguments:
 | -w | true | suppress outdated container warning
 | -z | false | Enable generation ccache debug data in /ccache_dbg
 
-## Building (command `run`)
+## `build` command
 
-The container can be started by passing `run` as the first parameter to run the compilation process for one target platform and produce an archive package that will contain the runnable engine with all library dependencies.
+The container can be started by passing `build` as the first parameter to run the compilation process for one target platform and produce an archive package that will contain the runnable engine with all library dependencies.
 
-The following directories contain output data and can be used as a volume to access the files:
-1. `/publish` - This is the directory the build process will copy all produced artifacts into
-2. `/ccache` - The image is using `ccache` to speed up the build process. To make use of the cache you have to run different build runs using the same cache data directory. 
-2. `/ccache_dbg` - Directory where ccache debug data will be placed
+Internally, the build process consists of multiple steps. Each step is represented by a shell script and they are run consecutively:
+
+1. `00_setup.sh`
+2. `01_clone.sh`
+3. `02_configure.sh`
+4. `04_fill_portable_dir_linux-64.sh`and `04_fill_portable_dir_windows-64.sh`
+5. `05_fill_debugsymbol_dir.sh`
+6. `06_fill_build_options_file.sh`
+7. `07_pack_build_artifacts.sh`
+8. `08_copy_to_publish_dir.sh`
+
+The following directories contain output data and can be used as volumes to access the files (either manually or via Docker Desktop):
+
+1. `/publish`: directory the build process will copy all produced artifacts into.
+2. `/ccache`: directory where ccache data will be placed (the image is using `ccache` to speed up the build process). To make use of the cache you have to run different build runs using the same cache data directory.
+2. `/ccache_dbg`: directory where ccache debug data will be placed.
+
+Example:
 
 ```
 docker run -v D:\myspringbuild:/publish -it springrts-build
 ```
 
 ### Building from another GitHub Repository
-```
 
 Build branch `gl4` from repository at `https://github.com/beyond-all-reason/spring`:
+
+```
 docker run -it springrts-build build -u https://github.com/beyond-all-reason/spring -b gl4 -p linux-64
 ```
 
+## `dev` command
 
+When starting the development mode, then only the first three steps are executed compared to the `build` command:
 
-# Development
-
-The image can also be used as a development environment. When starting the development mode then only the first three steps are executed:
 1. `00_setup.sh`
 2. `01_clone.sh`
 3. `02_configure.sh`
 
 So the source code will be cloned into the container and the build will be configured using CMake. You will find yourself inside the development shell ready to start the compilation process.
-In you started the container with a raw `/bin/bash` shell (didn't use `build` or `dev` command) you can start the dev shell manually by running `dev.sh` with the usual arguments.
+
+If you started the container with a raw `/bin/bash` shell (didn't use `build` or `dev` command) you can start the dev shell manually by running `dev.sh` with the usual arguments.
 
 When working in the development shell you can always start the step scripts manually if needed. But be aware that running e.g. `01_clone.sh` will wipe the `/spring` directory completely and create a clean checkout. So make sure to not lose your changes!
 As some of the steps will modify shell variables all scripts should be sourced (instead of started regularly), e.g. `. /scripts/01.clone.sh`.
 
-## Reconfiguring
-In case you want to switch the configuration inside the development shell you you can run `00_setup.sh <arga>`. 
+## `shell` command
+
+In case you want to switch the configuration from within the development shell, you can run `00_setup.sh <arg>`. 
 
 For example:
 ```
