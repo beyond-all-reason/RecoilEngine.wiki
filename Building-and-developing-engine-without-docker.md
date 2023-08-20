@@ -1,7 +1,7 @@
 Preamble
 --------
 
-- A Docker-based build setup is available. It is much easier to set up that the full compilation toolchain, and thus much more convenient in general but especially so for occasional or one-time builds. See the [dedicated page](https://github.com/beyond-all-reason/spring/wiki/SpringRTS-Build-Environment-(Docker)) for instructions.
+- A more convenient Docker-based build setup is available and generally recommended instead (especially so for occasional or one-time builds), as it is much easier to set up than the full compilation toolchain. See the [dedicated page](https://github.com/beyond-all-reason/spring/wiki/SpringRTS-Build-Environment-(Docker)) for instructions.
 - https://github.com/beyond-all-reason/spring/tree/BAR105/docker-build/scripts is the source of truth and best reference to figure out how to invoke and configure things.
 
 Compilation
