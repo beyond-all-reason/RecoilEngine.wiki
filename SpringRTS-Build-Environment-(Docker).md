@@ -7,7 +7,7 @@ A docker image based on Ubuntu is available to build the engine and provide arti
 ## Prerequisites
 
 - A Linux environment with [Docker Engine](https://docs.docker.com/engine/install/) installed (only Server is required, Desktop is optional).
-- A local copy of the repository or of your fork.
+- A local copy of the repository or of your fork. The `docker-build` directory contains the Dockerfile along with helper scripts.
 
 On Windows, use [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) to get a Ubuntu environment, and then follow the instructions to install [Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/). If using WSL, you want to clone the repository on the Linux file system (`/` from WSL, `\\wsl$\Ubuntu\` from Windows) and NOT the Windows file system (`/mnt/c/` from WSL, `C:\` from Windows) as access to the Windows file system from WSL is extremely slow and will completely hinder compilation.
 
@@ -17,8 +17,6 @@ After the prerequisites are met, go to the appropriate section depending on your
 - [Development environment](#development-environment)
 
 ## Building / Compiling
-
-The `docker-build` directory contains the Dockerfile along with helper scripts.
 
 ### First compilation
 
@@ -70,8 +68,6 @@ mklink /D "<game directory>/data/engine/local-build" "\\wsl$\Ubuntu\<path-to-rep
 ```
 
 ## Development environment
-
-The `docker-build` directory contains the Dockerfile along with helper scripts.
 
 ### Build the container
 
