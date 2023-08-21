@@ -1,3 +1,7 @@
+# Preamble
+
+This page is intended for users that are already proficient with Git and Unix shell in general (even if on Windows, since the Windows build environment leverages WSL). If you are an absolute beginner looking to set up a Windows build environment or can't figure out how to follow this page, [try to follow the step-by-step instructions instead](https://github.com/beyond-all-reason/spring/wiki/Windows-build-environment:-step%E2%80%90by%E2%80%90step-instructions).
+
 # Introduction
 
 A docker image based on Ubuntu is available to build the engine and provide artifacts without need to set up [the compilation toolchain](https://github.com/beyond-all-reason/spring/wiki/Building-and-developing-engine-without-docker). Alternatively, the image can also be used as a development environment. There is no need to know how to use Docker to compile the engine, as convenient helper scripts are provided for this use case.
@@ -45,7 +49,7 @@ Note that `./init_container.sh` does not need to be run again, `./build.sh` will
 
 ### Automatically using latest build in game
 
-With the build artifacts located in `<local repository>/build-<platform>-<build type>/install`, it is possible to automatically make them available in your local game environment by creating a symbolic link that points to it under `<game directory>/data/engine/local-build`.
+The build artifacts located at `<local repository>/build-<platform>-<build type>/install` can automatically be made available in your local game environment by creating a symbolic link to them under `<game directory>/data/engine/local-build`.
 
 After the symbolic link has been created, the latest locally compiled engine build will always be available to use with the game.
 
@@ -55,16 +59,10 @@ For example, on Linux:
 ln -s "<local-repository>/build-linux-64-RELWITHDEBINFO/install" "<game-directory>/data/engine/local-build"
 ```
 
-On WSL, you want to do the symbolic link from the Windows side, via Powershell as administrator:
+On Windows with WSL, you want to do the symbolic link from the Windows side, via Powershell as administrator:
 
 ```powershell
 New-Item -ItemType SymbolicLink -Name "<game directory>/data/engine/local-build" -Target "\\wsl$\Ubuntu\<path-to-repository>\build-windows-64-RELWITHDEBINFO\install"
-```
-
-Or CMD as administrator:
-
-```cmd
-mklink /D "<game directory>/data/engine/local-build" "\\wsl$\Ubuntu\<path-to-repository>\build-windows-64-RELWITHDEBINFO\install"
 ```
 
 ## Development environment
