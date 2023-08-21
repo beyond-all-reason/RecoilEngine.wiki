@@ -159,7 +159,7 @@ Let's try to make a simple change and recompile:
 - From VS Code, open the file `rts/System/SpringApp.cpp` and `Ctrl`+`F` for `InitWindow`, then change the default window name to something else (e.g. `HelloSpring`).
 - Now recompile using the instructions above, and notice how much faster it is.
 
-## Automatically using latest build in Windows game
+# Automatically using latest build in Windows game
 
 The build artifacts located in WSL at `~/spring/build-windows-64-RELWITHDEBINFO/install` can automatically be made available in your local Windows game environment by creating a symbolic link that points to them under `<game directory>\data\engine\local-build`, exploiting the fact WSL exposes them to Windows via `\\wsl$\Ubuntu\home\<username>\spring\build-windows-64-RELWITHDEBINFO\install`.
 
