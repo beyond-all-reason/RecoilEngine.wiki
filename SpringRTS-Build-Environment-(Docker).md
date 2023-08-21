@@ -1,6 +1,6 @@
 # Preamble
 
-This page is intended for users that are already proficient with Git and Unix shell in general (even if on Windows, since the Windows build environment leverages WSL). If you are an absolute beginner looking to set up a Windows build environment or can't figure out how to follow this page, [try to follow the step-by-step instructions instead](https://github.com/beyond-all-reason/spring/wiki/Windows-build-environment:-step%E2%80%90by%E2%80%90step-instructions).
+This page is intended for users that are already proficient with Git and Unix shell in general (even if on Windows, since the Windows build environment leverages WSL). If you are looking to set up a Windows build environment and can't figure out how to follow this page, [try to follow the step-by-step instructions instead](https://github.com/beyond-all-reason/spring/wiki/Windows-build-environment:-step%E2%80%90by%E2%80%90step-instructions).
 
 # Introduction
 
