@@ -1,6 +1,6 @@
 # Preamble
 
-This page is intended for those looking for step-by-step instructions to set up a Windows build environment, which will be done with [WSL](https://learn.microsoft.com/en-us/windows/wsl/install). If you are already proficient with Git and Unix shell in general, [you will probably want to follow the Quickstart instead](https://github.com/beyond-all-reason/spring/wiki/SpringRTS-Build-Environment-(Docker)#quickstart).
+This page is intended for users looking for step-by-step instructions to set up a Windows build environment, which will be done with [WSL](https://learn.microsoft.com/en-us/windows/wsl/install). If you are already proficient with Git and Unix shell in general, [you will probably want to follow the Quickstart instead](https://github.com/beyond-all-reason/spring/wiki/SpringRTS-Build-Environment-(Docker)#quickstart).
 
 # Quick primer
 
