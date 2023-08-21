@@ -11,26 +11,25 @@ A docker image based on Ubuntu is available to build the engine and provide arti
 ## Prerequisites
 
 - A Linux environment with [Docker Engine](https://docs.docker.com/engine/install/) installed (only Server is required, Desktop is optional).
-- A local copy of the repository or of your fork. The `docker-build` directory contains the Dockerfile along with helper scripts.
+- A local copy of the repository. The `docker-build` directory contains the Dockerfile along with helper scripts.
 
-After the prerequisites are met, go to the appropriate section depending on your use case:
+Then, go to the appropriate section depending on your use case:
 
 - [Building / Compiling](#building--compiling)
 - [Development environment](#development-environment)
 
 ### Windows + WSL
 
-You can use [WSL](https://learn.microsoft.com/en-us/windows/wsl/setup/environment) to get a Ubuntu environment on Windows. In this case:
+You can use the Windows Subsystem for Linux to get a Ubuntu environment on Windows. In this case:
 
-- Follow the instructions to install [Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/) in WSL.
-- Clone the repository on the Linux file system as recommended [in the WSL docs](https://learn.microsoft.com/en-us/windows/wsl/filesystems), and not the Windows file system as access to it from WSL via `/mnt/c/` is extremely slow and will completely hinder compilation.
+- Install [WSL](https://learn.microsoft.com/en-us/windows/wsl/setup/environment).
+- Install [Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/) in WSL.
+- Clone the repository [on the Linux file system](https://learn.microsoft.com/en-us/windows/wsl/filesystems). Do not use the Windows file system as access from WSL via `/mnt/c/` is extremely slow. 
   - We recommend using `/home/<username>/` from WSL (`\\wsl$\Ubuntu\home\<username>\` from Windows) to avoid permission issues.
 
 ## Building / Compiling
 
 ### First compilation
-
-To compile the engine for the first time:
 
 ```sh
 cd docker-build
@@ -39,36 +38,34 @@ cd docker-build
 ./build.sh -p linux-64   # compiles a build targeting Linux users
 ```
 
-This will take a long time. After the compilation is done, the build artifacts will be located at `<local repository>/build-<platform>-<build type>/install`. For example, when using the default `./build.sh` command, which targets Windows: `<local repository>/build-windows-64-RELWITHDEBINFO/install`
+This will take a long time. Once done, the build artifacts will be located at `<spring repository>/build-<platform>-<build type>/install`. For example, for the default `./build.sh` call: `<spring repository>/build-windows-64-RELWITHDEBINFO/install`
 
-Note that `./build.sh` allows to customize the build parameters passed to the Docker image. For example:
-```
-./build.sh -p linux-64 -t RELWITHDEBINFO -C -DTRACY_ENABLE=1 -k
-```
-See [Parameters](#parameters) below for full details on how to tweak build flags.
+See [Parameters](#parameters) below for full details on how to tweak `./build.sh` build flags.
 
 ### Recompiling
 
-After making changes in the repository (or switching to another branch, etc.), you can recompile by re-running `./build.sh`. Recompilations are much faster as the compilation cache is stored locally.
+```
+cd docker-build && ./build.sh
+```
 
+Recompilations are much faster as the compilation cache is stored locally.
 Note that `./init_container.sh` does not need to be run again, `./build.sh` will automatically detect if the container image is outdated and will tell you to run `./init_container.sh` again when needed.
 
 ### Automatically using latest build in game
 
-The build artifacts located at `<local repository>/build-<platform>-<build type>/install` can automatically be made available in your local game environment by creating a symbolic link to them under `<game directory>/data/engine/local-build`.
-
+The build artifacts located at `<spring repository>/build-<platform>-<build type>/install` can automatically be made available in your local game environment by creating a symbolic link to them under `<game directory>/data/engine/local-build`.
 After the symbolic link has been created, the latest locally compiled engine build will always be available to use with the game.
 
-For example, on Linux:
+- On Linux:
 
 ```sh
-ln -s "<local-repository>/build-linux-64-RELWITHDEBINFO/install" "<game-directory>/data/engine/local-build"
+ln -s "<spring repository>/build-linux-64-RELWITHDEBINFO/install" "<game directory>/data/engine/local-build"
 ```
 
-On Windows with WSL, you want to do the symbolic link from the Windows side, via Powershell as administrator:
+- On Windows + WSL, via Powershell as administrator:
 
 ```powershell
-New-Item -ItemType SymbolicLink -Name "<game directory>/data/engine/local-build" -Target "\\wsl$\Ubuntu\<path-to-repository>\build-windows-64-RELWITHDEBINFO\install"
+New-Item -ItemType SymbolicLink -Name "<game directory>/data/engine/local-build" -Target "\\wsl$\Ubuntu\<spring repository>\build-windows-64-RELWITHDEBINFO\install"
 ```
 
 ## Development environment
