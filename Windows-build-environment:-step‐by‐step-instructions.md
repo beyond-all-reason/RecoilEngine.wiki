@@ -147,7 +147,7 @@ SDL2.dll        examples       lib         libexpat-1.dll  libharfbuzz-0.dll    
 
 Recompilations are much faster as the compilation cache is stored locally. After making changes in the repository (or switching to another branch, etc.), you can recompile by re-running `./build.sh` in almost the same way as above, from Ubuntu shell:
 
-```
+```sh
 cd ~/spring/docker-build
 ./build.sh
 ```
