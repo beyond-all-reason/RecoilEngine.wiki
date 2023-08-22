@@ -10,8 +10,12 @@ A docker image based on Ubuntu is available to build the engine and provide arti
 
 ## Prerequisites
 
-- A Linux environment with [Docker Engine](https://docs.docker.com/engine/install/) installed (only Server is required, Desktop is optional).
-- A local copy of the repository. The `docker-build` directory contains the Dockerfile along with helper scripts.
+- Access to a [Docker](https://docs.docker.com/engine/install/) environment. If in doubt: Docker Desktop is easier to install, Docker Server is more customizable.
+- A local copy of the repository with submodules properly initialized. Quick one-liner:
+
+```
+git clone https://github.com/beyond-all-reason/spring -b BAR105 --recursive
+```
 
 Then, go to the appropriate section depending on your use case:
 
@@ -20,12 +24,11 @@ Then, go to the appropriate section depending on your use case:
 
 ### Windows + WSL
 
-You can use the Windows Subsystem for Linux to get a Ubuntu environment on Windows. In this case:
+You can use the Windows Subsystem for Linux in order to install Docker on Windows. As noted above, [Docker Desktop](https://docs.docker.com/desktop/wsl/#turn-on-docker-desktop-wsl-2) is easier and will prompt you to set up WSL during installation. For more customization, install [WSL](https://learn.microsoft.com/en-us/windows/wsl/setup/environment) manually and then install [Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/) in WSL.
 
-- Install [WSL](https://learn.microsoft.com/en-us/windows/wsl/setup/environment).
-- Install [Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/) in WSL.
-- Clone the repository [on the Linux file system](https://learn.microsoft.com/en-us/windows/wsl/filesystems). Do not use the Windows file system as access from WSL via `/mnt/c/` is extremely slow. 
-  - We recommend using `/home/<username>/` from WSL (`\\wsl$\Ubuntu\home\<username>\` from Windows) to avoid permission issues.
+In both cases, make sure to clone the repository on the Linux file system, as recommended in both the [WSL](https://learn.microsoft.com/en-us/windows/wsl/filesystems) and [Docker](https://docs.docker.com/desktop/wsl/best-practices/) docs. Do not use the Windows file system as access from WSL via `/mnt/c/` is extremely slow. We recommend cloning only into `/home/<username>/` from WSL (`\\wsl$\Ubuntu\home\<username>\` from Windows) to avoid file permissions issues.
+
+Please follow [the step-by-step instructions](https://github.com/beyond-all-reason/spring/wiki/Windows-build-environment:-step%E2%80%90by%E2%80%90step-instructions) if you need any help with the WSL setup.
 
 ## Building / Compiling
 
