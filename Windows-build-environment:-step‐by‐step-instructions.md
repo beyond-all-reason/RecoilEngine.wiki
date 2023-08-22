@@ -1,129 +1,60 @@
 # Preamble
 
-This page is intended for users looking for step-by-step instructions to set up a Windows build environment, which will be done with [WSL](https://learn.microsoft.com/en-us/windows/wsl/install). If you are already proficient with Git and Unix shell in general, [you will probably want to follow the Quickstart instead](https://github.com/beyond-all-reason/spring/wiki/SpringRTS-Build-Environment-(Docker)#quickstart).
+This page is intended for users looking for step-by-step instructions to set up a Windows build environment. If you are already proficient with Git and Unix shell in general, [you will probably want to follow the Quickstart instead](https://github.com/beyond-all-reason/spring/wiki/SpringRTS-Build-Environment-(Docker)#quickstart).
 
 # Quick primer
 
-Recoil must be compiled to an executable (e.g. `spring.exe`) for it to actually run on a target platform (e.g. Windows). The compilation process itself is actually easier from Linux, for both Linux and Windows targets. In the past this situation would have been handled with virtual machines or a dual boot, but fortunately, nowadays Windows developers can easily obtain access to a Linux environment with WSL.
+Recoil must be compiled to an executable (e.g. `spring.exe`) for it to actually run on a target platform (e.g. Windows), and the compilation process itself is actually easier from Linux for both Linux and Windows targets. In the past, this situation would have been handled with Linux virtual machines or a dual boot, but fortunately, nowadays we have access to WSL and Docker.
 
-WSL (Windows Subsystem for Linux) lets developers run a GNU/Linux environment directly on Windows. Under the hood, WSL is actually a lightweight virtual machine automatically managed by Windows, so there is no need to worry about anything (such as how to transfer files between WSL and Windows).
+WSL (Windows Subsystem for Linux) allows developers to run a GNU/Linux environment directly on Windows. Under the hood, WSL is actually a lightweight virtual machine automatically managed by Windows, which automatically handles everything (such as how to transfer files between WSL and Windows).
+
+Docker allows to build lightweight executable packages called container images, which include everything needed to run an application. In our case, it is used for the compilation toolchain.
 
 In this tutorial, we will:
 
-- [Install WSL and prerequisites](#install-wsl-and-prerequisites)
+- [Install prerequisites](#install-prerequisites)
 - [Clone Recoil in WSL](#clone-recoil-in-wsl)
 - [Build Recoil for Windows from WSL](#build-recoil-for-windows-from-wsl)
 - [Automatically using latest build in Windows game](#automatically-using-latest-build-in-windows-game)
 
-# Install WSL and prerequisites
+# Install prerequisites
 
-## Install WSL
+## Docker Desktop and WSL
 
-- Open PowerShell in administrator mode, using either of these methods:
-  - Press `⊞ Win` + `X` then `A`
-  - Search for `powershell` in the Start menu and right-click > `Run as administrator`
-- Run the following command:
+- Download and install [Docker Desktop for WSL 2](https://docs.docker.com/desktop/wsl/#turn-on-docker-desktop-wsl-2).
+- During the installation process, Docker Desktop will prompt you to install WSL 2. Follow the instructions.
+- Once installed, launch Docker Desktop, go to `Settings` > `General`, and make sure `Use WSL 2 based engine` is enabled.
 
-```powershell
-wsl --install
-```
-
-- Restart Windows.
-- Search for `ubuntu` in the Start menu and run it. This is the Ubuntu shell.
-  - Remember how to find it, or pin it your Start menu / taskbar: you will need it every time you want to interact with Recoil / WSL.
-- Ubuntu shell will ask you to create a username and password for your Linux distribution.
-  - You will need to remember that password, so the easiest is to use the same username and password as your current Windows account.
-  - Nothing will be displayed while entering the password: this is normal.
-
-Congratulations, you now have a Linux system on Windows!
-
-## Install prerequisites
-
-### Docker
-
-- From Ubuntu shell, run the following commands, entering your WSL password when asked:
-
-```sh
-# install docker dependencies
-sudo apt update
-sudo apt install ca-certificates wget curl gnupg
-
-# add Docker GPG key
-sudo install -m 0755 -d /etc/apt/keyrings
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
-sudo chmod a+r /etc/apt/keyrings/docker.gpg
-
-# set up Docker APT repository
-echo \
-  "deb [arch="$(dpkg --print-architecture)" signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu \
-  "$(. /etc/os-release && echo "$VERSION_CODENAME")" stable" | \
-  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-
-# install Docker Engine
-sudo apt update
-sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
-
-# set up user to run docker commands without sudo
-sudo groupadd docker
-sudo usermod -aG docker $USER
-newgrp docker
-```
-
-- Docker Engine should now be installed. You can verify that everything worked by running the following command:
-
-```sh
-docker run hello-world
-```
-
-- Docker will now do Docker things (starting with pulling the `hello-world:latest` image). If successful, you should see this message somewhere:
-
-```console
-Hello from Docker!
-This message shows that your installation appears to be working correctly.
-```
-
-### Git
-
-- Download and install [Git for Windows](https://gitforwindows.org/).
-  - During the installation process, Git will ask your preference for various things. If you're unsure, just click `Next` to pick the default option.
-  - The only requirement is **NOT** to change the default option when asked to choose a credential helper: stick to the default option `Git Credential Manager`.
-- From Ubuntu shell, run the following commands:
-
-```sh
-sudo apt install git
-git config --global credential.helper "/mnt/c/Program\ Files/Git/mingw64/bin/git-credential-manager.exe"
-```
-
-### VS Code
-
-This step is optional but highly recommended if you either intend to use VS Code for browsing the source code or do not know what to use for browsing the source code.
+## VS Code
 
 - Download and install [VS Code](https://code.visualstudio.com/download).
-- When prompted to `Select Additional Tasks` during installation, be sure to check the `Add to PATH` option so you can easily open a folder in WSL using the `code` command.
+- When prompted to `Select Additional Tasks` during installation, make sure to check the `Add to PATH` option so you can easily open VS Code from WSL using the `code` command.
 - Install the [Remote Development](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.vscode-remote-extensionpack) extension pack.
 
 # Clone Recoil in WSL
 
-- From Ubuntu shell, run the following commands:
+- Open a Terminal and then run:
 
 ```sh
-cd
+wsl
+cd ~
 git clone https://github.com/beyond-all-reason/spring -b BAR105 --recursive
 ```
 
 - The Recoil repository is now cloned in WSL. You can access it in multiple ways:
-  - Directly from VS Code: `Ctrl`+`⇧ Shift`+`P` > `Connect to WSL` > `Open Folder` > `/home/<username>/spring`
-  - From Ubuntu shell: `cd ~/spring` (shorthand for `/home/<username>/spring`) and `code .` to open the Recoil repository in a WSL window on VS Code.
-  - From Windows File Explorer: navigate to `\\wsl$\Ubuntu\home\<username>\spring`
+  - From the Terminal: `wsl` and then `cd ~/spring` (shorthand for `/home/<username>/spring`).
+    - You can then use `code .` to open the repository in a VS Code WSL window.
+  - From the Windows File Explorer: navigate to `\\wsl$\Ubuntu\home\<username>\spring` (also available under `Linux` from the sidebar on the left).
     - Note that if you try to open `\\wsl$\Ubuntu\home\<username>\spring` in VS Code, a notification recommending you to switch to a WSL window will be displayed, with the option to `Reopen Folder in WSL`.
 
 # Build Recoil for Windows from WSL
 
 ## First compilation
 
-- Compile the engine for the first time, from Ubuntu shell:
+- Open a Terminal and then run:
 
 ```sh
+wsl
 cd ~/spring/docker-build
 ./init_container.sh
 ./build.sh
@@ -145,9 +76,10 @@ SDL2.dll        examples       lib         libexpat-1.dll  libharfbuzz-0.dll    
 
 ## Recompiling
 
-Recompilations are much faster as the compilation cache is stored locally. After making changes in the repository (or switching to another branch, etc.), you can recompile by re-running `./build.sh` in almost the same way as above, from Ubuntu shell:
+Recompilations are much faster as the compilation cache is stored locally. After making changes in the repository (or switching to another branch, etc.), you can recompile by re-running `./build.sh` in almost the same way as above:
 
 ```sh
+wsl
 cd ~/spring/docker-build
 ./build.sh
 ```
@@ -163,10 +95,7 @@ Let's try to make a simple change and recompile:
 
 The build artifacts located in WSL at `~/spring/build-windows-64-RELWITHDEBINFO/install` can automatically be made available in your local Windows game environment by creating a symbolic link that points to them under `<game directory>\data\engine\local-build`, exploiting the fact WSL exposes them to Windows via `\\wsl$\Ubuntu\home\<username>\spring\build-windows-64-RELWITHDEBINFO\install`.
 
-- Open PowerShell in administrator mode, using either of these methods:
-  - Press `⊞ Win` + `X` then `A`
-  - Search for `powershell` in the Start menu and right-click > `Run as administrator`
-- Run the following command, replacing `<game directory>` and `<username>`:
+- Open a Powershell Terminal in administrator mode, and then run the following command replacing `<game directory>` and `<username>`:
 
 ```powershell
 New-Item -ItemType SymbolicLink -Name "<game directory>\data\engine\local-build" -Target "\\wsl$\Ubuntu\home\<username>\spring\build-windows-64-RELWITHDEBINFO\install"
