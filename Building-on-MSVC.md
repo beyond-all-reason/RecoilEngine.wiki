@@ -20,7 +20,7 @@ Once spring is cloned.
 
 * Dont change path name of vclibs64 or cmake won´t find the libs
 
-## VCPkg
+## VCPkg (optional?)
 
 ./vcpkg install jsoncpp
 ./vcpkg install minizip
