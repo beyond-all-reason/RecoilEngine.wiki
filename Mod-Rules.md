@@ -9,6 +9,7 @@ Mod Rules can be used to configure the behaviour of the simulation systems withi
 * `bool system.enableSmoothMesh` use to enable/disable the SmoothGroundMesh, often used to help aircraft navigate drastic changes in terrain. `Default = true`
 * `int system.quadFieldQuadSizeInElmos` use to adjust the size (in Elmos) of the quads used for grouping objects for collision detection. Objects get registered in all quads they overlap, so you want to avoid making the quads too small. Also, the collision queries have to assess all unique units that come up in all quads that overlap a collision query area, so the larger the quad size the more unwanted objects that will have to be checked. `default = 128`
 * `float system.pathFinderUpdateRate` is removed in engine release after 1821.
+* `float system.pathFinderUpdateRateScale` use to adjust the rate in which to apply map changes to the pathing system. > 1.0f to increase the intensisty, <1.f to reduce it. Increasing the rate will mean the pathing system responds to changes faster, but at the cost of increased CPU usage. Likewise, reducing the rate will decrease CPU usage, but slow down the response time of the pathing reacting to map changes. 
 
 Mod Rules for debugging purposes: *(removed in next engine release after 1821)*
 
