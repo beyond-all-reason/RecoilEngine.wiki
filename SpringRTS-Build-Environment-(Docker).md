@@ -68,7 +68,7 @@ ln -s "<spring repository>/build-linux-64-RELWITHDEBINFO/install" "<game directo
 - On Windows + WSL, via Powershell as administrator:
 
 ```powershell
-New-Item -ItemType SymbolicLink -Name "<game directory>/data/engine/local-build" -Target "\\wsl$\Ubuntu\<spring repository>\build-windows-64-RELWITHDEBINFO\install"
+New-Item -ItemType SymbolicLink -Path "<game directory>/data/engine/local-build" -Target "\\wsl$\Ubuntu\<spring repository>\build-windows-64-RELWITHDEBINFO\install"
 ```
 
 ## Development environment
