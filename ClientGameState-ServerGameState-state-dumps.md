@@ -2,7 +2,7 @@ In case a server instance of Recoil has a springsetting `DumpGameStateOnDesync =
 
 The files will be named `ServerGameState` or `ClientGameState` followed by a random negative or positive number (will be unique for all game participants), followed by two numbers representing a desync frame number.
 
-Example filenames for the same game: `ClientGameState-216428739-4589-4589.txt` `ClientGameState--398141872-4589-4589.txt`.
+Example filenames for the same desynced game from different players: `ClientGameState-216428739-4589-4589.txt` `ClientGameState--398141872-4589-4589.txt`.
 
 [Example of a game state dump file](https://github.com/beyond-all-reason/spring/files/13701364/ClientGameState--398141872-4589-4589.zip)
 
