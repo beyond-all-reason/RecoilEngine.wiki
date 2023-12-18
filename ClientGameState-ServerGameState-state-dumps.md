@@ -4,7 +4,7 @@ The files will be named `ServerGameState` or `ClientGameState` followed by a ran
 
 Example filenames for the same game: `ClientGameState-216428739-4589-4589.txt` `ClientGameState--398141872-4589-4589.txt`.
 
-[Example game state dump file](https://github.com/beyond-all-reason/spring/files/13701364/ClientGameState--398141872-4589-4589.zip)
+[Example of a game state dump file](https://github.com/beyond-all-reason/spring/files/13701364/ClientGameState--398141872-4589-4589.zip)
 
 Upon a desync even or request deliver the following files to the engine devs (via an engine issue or through Discord):
 1) One `(Server|Client)GameState` file from a player or the server representing a majority "version" of the simulation (not reporting as desynced).
