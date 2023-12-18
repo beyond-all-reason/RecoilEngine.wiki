@@ -8,6 +8,6 @@ Example filenames for the same desynced game from different players: `ClientGame
 
 Upon a desync event or request deliver the following files to the engine devs (via an engine Github issue or through Discord):
 1) One `(Server|Client)GameState` file from a player or the server representing a majority "version" of the simulation (not reporting as desynced).
-2) One or more files from a desynced player (as reported by the majority).
+2) One or more files from a desynced player/players (as reported by the majority).
 
 Examining the differences in these files helps trace the possible desync sources in the engine or game code.
