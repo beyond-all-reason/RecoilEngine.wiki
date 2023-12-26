@@ -83,7 +83,7 @@ cd docker-build
 ### Start the container
 
 ```
-docker run -it springrts-build dev
+docker run -it bar-spring:latest dev
 ```
 
 You will get a bash shell with the spring source code checked out ready to make modifications and compile by typing `make` or `cmake --build .`:
