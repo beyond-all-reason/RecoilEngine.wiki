@@ -31,6 +31,7 @@ Multi-threading parts of the engine may offer the opportunity for better perform
 * Synced parameters must not be modified in an MT section because they update the sync checksum on update. Store the new value in a separate parameter and apply the new value in a proceeding single-threaded section.
 * When a parameter is updated when visited per job, the parameter needs to be expanded in an array with a number of entries equal to `ThreadPool::MAX_THREADS`. This allows each thread to tracking visiting the parameter without interfering with other threads' visits by using an `index == thread number`.
 * Pay careful attention to whether a job output can influence an input into another job. For example, don't move units if the jobs also check the unit's position.
+* Beware of lists resizing and potentially reordering their elements as a result.
 
 ## SSE Instructions
 
@@ -52,3 +53,4 @@ As a result, do not use the following SSE functions:
 The engine uses the strepflop library to setup all FPU-related CPU-bound hardware to ensure that regardless of whether a compiler has used SSE or FPU, general floating point calculations will conform to IEEE754. This is important because most third party libraries are pre-compiled to use the FPU rather than SSE.
 
 The engine also checks multiple times in each sim frame that the FPU options are correct.
+
