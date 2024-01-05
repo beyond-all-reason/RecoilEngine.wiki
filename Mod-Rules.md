@@ -17,3 +17,8 @@ Mod Rules for debugging purposes: *(removed in next engine release after 1821)*
 * `bool system.pfForceUpdateSingleThreaded` use to force pathing vertex updates to be processed single threaded. This is for debugging purposes. `Default = false`
 * `bool movement.forceCollisionsSingleThreaded` use to force collisions system to use only a single thread. This is for debugging purposes. `Default = false`
 * `bool movement.forceCollisionAvoidanceSingleThreaded` use to force collision avoidance system to use only a single thread. This is for debugging purposes. `Default = false`
+
+Mod Rules coming up: *Engine version 2208*
+
+* `int system.qtMaxNodesSearched` limits how many nodes the QTPFS pathing system is permitted to search. A smaller number improves CPU performance, but a larger number will resolve longer paths better, without needing to refresh the path. `Default = 4096`
+* `float qtRefreshPathMinDist` minimum size, in elmos, an incomplete path has to be to allow the path to be refreshed. Once the path is smaller than this distance then the system assumes the path cannot be improved further. A larger number reduces CPU usage, but also increses the chance that a unit will become trapped in a complex terrain/base setup even if there's a route that would bring the unit nearer to the goal.
