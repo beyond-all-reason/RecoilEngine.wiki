@@ -7,6 +7,8 @@ Some values used for unit movement were defined per-unit-type. However that mean
 
 `height` is defined in Elmos and is used to determine vertical collisions in water. This does not affect projectile collisions, it only affects unit movement. The engine will default this value to the calculated width of the units move step in elmos - so the unit is assumed to be as tall as it is wide; except for submarines where the height value is half of this.
 
+*Note: minimum height is 1*
+
 `waterline` is defined in positive Elmos and ise used to determine the maximum depth the unit will sink. If the ground goes deeper than this, then the unit will not drop further. By default most units are assumed to not need this; however, ships are defaulted to 1, and submarines to double their height.
 
 *Note: using negative values get converted to positive numbers.*
