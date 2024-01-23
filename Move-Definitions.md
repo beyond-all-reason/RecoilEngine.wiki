@@ -5,7 +5,7 @@ A Move Definition holds information that determines accessibility of areas of a 
 
 Some values used for unit movement were defined per-unit-type. However that means the pathing system, which only works on Move Definitions, was unable to correctly determine pathable areas. So, for movement purposes-only, these new values are used instead.
 
-`height` is defined in Elmos and is used to determine vertical collisions in water. This does not affect projectile collisions, it only affects unit movement. The engine will default this value to the calculated width of the units move step in elmos - so the unit is assumed to be as tall as it is wide; except for submarines where the height value is half of this.
+`height` is defined in Elmos and is used to determine vertical collisions in water. This does not affect projectile collisions, it only affects unit movement. The engine will default this value to the calculated width of the units move step in elmos and for Bots it is assumed to be as tall as it is wide, and half that for other unit types.
 
 *Note: minimum height is 1*
 
