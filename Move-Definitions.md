@@ -9,6 +9,6 @@ Some values used for unit movement were defined per-unit-type. However that mean
 
 *Note: minimum height is 1*
 
-`waterline` is defined in positive Elmos and ise used to determine the maximum depth the unit will sink. If the ground goes deeper than this, then the unit will not drop further. By default most units are assumed to not need this; however, ships are defaulted to 1, and submarines to double their height.
+`waterline` is defined in positive Elmos and ise used to determine the maximum depth the unit will sink. If the ground goes deeper than this, then the unit will not drop further. By default bot and tank units are assumed to not need this; hovercrfat deafult to 0, ships are defaulted to 1, and submarines to double their height.
 
 *Note: using negative values get converted to positive numbers.*
