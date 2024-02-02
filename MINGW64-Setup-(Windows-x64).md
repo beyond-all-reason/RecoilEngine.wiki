@@ -5,7 +5,7 @@ Recursively clone the submodules: `git submodule update --init --recursive`
 If you clone your fork, download the tags:
     `git remote add upstream https://github.com/beyond-all-reason/spring.git`
 
-    `git fetch --all --tags`
+    git fetch --all --tags
 
 Clone mingwlibs64 into the engine directory : https://github.com/beyond-all-reason/mingwlibs64
 
@@ -19,7 +19,7 @@ In the CMAKELIST file in spring change (AI_TYPES = ALL) to (AI_TYPES = NATIVE). 
 
 Choose MinGW Makefiles as the generator and then Generate
 
-Use mingw32-make to build the project : mingw32-make.exe -j {substitute computer logical cores - 1} engine-legacy engine-headless engine-dedicated
+Use mingw32-make to build the project : `mingw32-make.exe -j {substitute computer logical cores - 1} engine-legacy engine-headless engine-dedicated`
 
 Copy all the dlls from mingwlibs64/dll into the build directory
 
