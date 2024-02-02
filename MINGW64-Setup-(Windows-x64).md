@@ -1,10 +1,11 @@
 Create a fork of or clone of the recoil engine https://github.com/beyond-all-reason/spring.git
 
-Recursively clone the submodules: git submodule update --init --recursive
+Recursively clone the submodules: `git submodule update --init --recursive`
 
 If you clone your fork, download the tags:
-    git remote add upstream https://github.com/beyond-all-reason/spring.git
-    git fetch --all --tags
+    `git remote add upstream https://github.com/beyond-all-reason/spring.git`
+
+    `git fetch --all --tags`
 
 Clone mingwlibs64 into the engine directory : https://github.com/beyond-all-reason/mingwlibs64
 
