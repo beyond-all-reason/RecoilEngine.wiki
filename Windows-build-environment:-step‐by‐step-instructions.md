@@ -98,7 +98,7 @@ The build artifacts located in WSL at `~/spring/build-windows-64-RELWITHDEBINFO/
 - Open a Powershell Terminal in administrator mode, and then run the following command replacing `<game directory>` and `<username>`:
 
 ```powershell
-New-Item -ItemType SymbolicLink -Name "<game directory>\data\engine\local-build" -Target "\\wsl$\Ubuntu\home\<username>\spring\build-windows-64-RELWITHDEBINFO\install"
+New-Item -ItemType SymbolicLink -Path "<game directory>\data\engine\local-build" -Target "\\wsl$\Ubuntu\home\<username>\spring\build-windows-64-RELWITHDEBINFO\install"
 ```
 
 - After the symbolic link has been created, the latest locally compiled engine build will always be available to use with the game.
