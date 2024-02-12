@@ -6,7 +6,7 @@
 
 2. Get the exact engine version we are currently using from https://engine-builds.beyondallreason.dev/index.html
 
-3. Find the exact engine version foler we are currently using in BAR/data/engine
+3. Find the exact engine version folder we are currently using in BAR/data/engine
 
 ***  
 
