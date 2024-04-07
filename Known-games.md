@@ -1,13 +1,12 @@
 Because the list at springrts wiki is unreliable and I want to know where and when to send PRs if I make a backwards-incompatible engine change. (Or just for discovery.)
 
 ### alive (current engine version)
-* https://github.com/ZeroK-RTS/Zero-K (1821)
-* https://github.com/beyond-all-reason/Beyond-All-Reason (1821, trying out 2020)
-* https://github.com/SplinterFaction/SplinterFaction (1821)
-* https://github.com/FluidPlay/TAP (1775, trying out 2062)
-* https://github.com/springraaar/metal_factions (1774)
-* https://github.com/techannihilation/TA (1810)
-* https://github.com/PicassoCT/MOSAIC (105.0?)
+* https://github.com/ZeroK-RTS/Zero-K (2314)
+* https://github.com/beyond-all-reason/Beyond-All-Reason (2449)
+* https://github.com/SplinterFaction/SplinterFaction (1821? no autohost and development seems to be on hold)
+* https://github.com/FluidPlay/TAP (2438)
+* https://github.com/springraaar/metal_factions (2438)
+* https://github.com/techannihilation/TA (2438)
 
 ### unsure if alive
 * https://github.com/spring1944/spring1944
