@@ -12,6 +12,7 @@ Because the list at springrts wiki is unreliable and I want to know where and wh
 * https://github.com/spring1944/spring1944
 * https://github.com/azaremoth/cursed
 * https://github.com/sprunk/kernel-panic (2004)
+* https://github.com/PicassoCT/MOSAIC (254) 
 
 ### interesting breakpoints that allow PRs
 * 1801 - unit defs / UnitDefs keys unification
