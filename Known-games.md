@@ -17,3 +17,4 @@ Because the list at springrts wiki is unreliable and I want to know where and wh
 ### interesting breakpoints that allow PRs
 * 1801 - unit defs / UnitDefs keys unification
 * 1873 - recursive VFS.DirList
+* 2322 - GetUnitHeading radians
