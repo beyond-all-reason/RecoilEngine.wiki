@@ -2,7 +2,7 @@ Because the list at springrts wiki is unreliable and I want to know where and wh
 
 ### alive (current engine version)
 * https://github.com/ZeroK-RTS/Zero-K (2314)
-* https://github.com/beyond-all-reason/Beyond-All-Reason (2449)
+* https://github.com/beyond-all-reason/Beyond-All-Reason (2314 - fresh version here https://github.com/beyond-all-reason/BYAR-Chobby/commits/master/dist_cfg/config.json )
 * https://github.com/SplinterFaction/SplinterFaction (1821? no autohost and development seems to be on hold)
 * https://github.com/FluidPlay/TAP (2438)
 * https://github.com/springraaar/metal_factions (2438)
