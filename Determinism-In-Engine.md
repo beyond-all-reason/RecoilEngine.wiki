@@ -54,3 +54,6 @@ The engine uses the strepflop library to setup all FPU-related CPU-bound hardwar
 
 The engine also checks multiple times in each sim frame that the FPU options are correct.
 
+### Hints for debugging a desync
+
+https://springrts.com/wiki/Debugging_sync_errors
