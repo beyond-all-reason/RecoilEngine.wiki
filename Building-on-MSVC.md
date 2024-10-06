@@ -1,35 +1,36 @@
-
-
 ## Clone
-`git clone --recursive https://github.com/beyond-all-reason/spring -b BAR105 spring`
+```sh
+git clone --recursive https://github.com/beyond-all-reason/spring -b BAR105 spring
+```
 
 If you cloned before without --recursive, you can apply --recursive with
 
-`cd spring`
-
-`git submodule update --init --recursive`
-
+```sh
+cd spring
+git submodule update --init --recursive
+```
 
 ### MSVC - x64
 
 Once spring is cloned.
 
-`cd spring` (if not already in the spring directory)
-
-`git clone https://github.com/beyond-all-reason/vclibs64 vclibs64`
+```sh
+cd spring
+git clone https://github.com/beyond-all-reason/vclibs64 vclibs64
+```
 
 * Dont change path name of vclibs64 or cmake won´t find the libs
 
 ## VCPkg (optional?)
 
-```
+```sh
 ./vcpkg install jsoncpp
 ./vcpkg install minizip
 ```
 
 the main command for setting up vcpkg for handing env vars within cmake for downloadable libraries is:
 
-```
+```sh
 cmake -B ../spring -S . -DCMAKE_TOOLCHAIN_FILE=../vcpkg/scripts/buildsystems/vcpkg.cmake
 ```
 
