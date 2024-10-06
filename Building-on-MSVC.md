@@ -27,13 +27,13 @@ Once spring is cloned.
 ./vcpkg install minizip
 ```
 
-the main command for setting up vcpkg for handing env vars within cmake for downloadable libraries is :
+the main command for setting up vcpkg for handing env vars within cmake for downloadable libraries is:
 
 ```
 cmake -B ../spring -S . -DCMAKE_TOOLCHAIN_FILE=../vcpkg/scripts/buildsystems/vcpkg.cmake
 ```
 
-Inside the ./spring folder
+Inside the `./spring` folder
 
 ## Dependencies
 * MSVC 2022 community edition, tested, works with almost no issues. Download and install here: https://visualstudio.microsoft.com/vs/community/
