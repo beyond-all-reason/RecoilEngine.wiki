@@ -22,12 +22,16 @@ Once spring is cloned.
 
 ## VCPkg (optional?)
 
+```
 ./vcpkg install jsoncpp
 ./vcpkg install minizip
+```
 
 the main command for setting up vcpkg for handing env vars within cmake for downloadable libraries is :
 
+```
 cmake -B ../spring -S . -DCMAKE_TOOLCHAIN_FILE=../vcpkg/scripts/buildsystems/vcpkg.cmake
+```
 
 Inside the ./spring folder
 
