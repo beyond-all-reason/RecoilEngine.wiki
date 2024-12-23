@@ -38,3 +38,69 @@
 ![image](https://github.com/beyond-all-reason/spring/assets/109391/830e5c6e-b37f-48ab-9adc-cc297cefff46)
 
 8. Analyze profile. 
+
+# Instrumentation
+
+
+Tracy can benefit from additional manual instrumentation to allow for very accurate profiling. By default, the engine does provide a good coverage of of zones.
+On the image below, the yellow zones are mostly from the engine, while the blue zones are generally from BAR's widgethandler.
+
+![image](https://github.com/user-attachments/assets/52ce04a6-6528-4bfb-a5cb-13f5acf580c8)
+
+## Building the engine with Tracy enabled
+
+Using the provided docker build environment, enable tracy via:
+```sh
+./build.sh -o -t RELEASE -C -DTRACY_ENABLE=1
+```
+
+## Adding Zones in Lua
+The rules of adding zones are the following:
+1. Always call `tracy.ZoneEnd()`, if you have multiple return paths from a function, then add `tracy.ZoneEnd()` to all of them
+2. The lines with `tracy.*` get removed from the lua files in non-tracy enabled builds, so they dont cost performance. 
+3. Remember to name your zones in `tracy.ZoneBeginN()`
+
+Below is an example of nesting zones:
+
+```lua
+function gadgetHandler:GameFrame(frameNum)
+	-- Since GameGrame should never be called nested ensure here the callinDepth
+	-- is ok. We set it to 1 so after the run it will be set to 0 again.
+	callinDepth = 1
+	tracy.ZoneBeginN("G:GameFrame")
+	for _, g in ipairs(self.GameFrameList) do
+		tracy.ZoneBeginN("G:GameFrame:" .. g.ghInfo.name)
+		g:GameFrame(frameNum)
+		tracy.ZoneEnd()
+	end
+	tracy.ZoneEnd()
+	return
+end
+```
+
+Here is the result of the above annotation:
+
+![image](https://github.com/user-attachments/assets/a020ff22-a7c1-49e9-adb8-71e141e3c7d3)
+
+Note that there are two consecutive G:GameFrame zones, one for synced and one for unsynced. 
+
+## Adding Messages to Tracy
+
+By default, all messages that go through Recoil's logging system, including `Spring.Echo()` also generate tracy messages. This is very useful because the exact time stamp and approximate call stack of the message can be inferred from this. Also, messages can be searched. 
+
+To use, specify a message in Lua like so:
+
+```lua
+if tracy then
+    tracy.Message(string.format("spawnCreepStructure: Failed to spawn %s at %d*%d*%d ", unitDefName, spawnPosX, spawnPosY, spawnPosZ ))
+end
+```
+
+Messages can be viewed and clicked in the messages tab of the Tracy UI, see: 
+![image](https://github.com/user-attachments/assets/f739bc4f-e6ff-48b1-bea6-29642206ff5f)
+
+## Adding Plots to Tracy. 
+
+
+
+
