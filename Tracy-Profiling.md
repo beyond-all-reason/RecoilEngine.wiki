@@ -135,5 +135,11 @@ function widgetHandler:Update()
         ...
 ```
 
+See a wide view of the plot:
+
 ![image](https://github.com/user-attachments/assets/566944e0-29b5-4ce7-9cf8-d84c159aab78)
+
+See how accurate the plot is, also giving us a delta value on mouseover:
+
+![image](https://github.com/user-attachments/assets/6f888782-f05c-4229-9015-d78dff6fdc4c)
 
