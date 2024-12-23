@@ -101,6 +101,39 @@ Messages can be viewed and clicked in the messages tab of the Tracy UI, see:
 
 ## Adding Plots to Tracy. 
 
+You can plot data in an extremely accurate way (and quickly) and view it side-by-side with the traces by initializing and plotting data. 
+```c
+/*** Initialize a plot in Tracy for use in debugging or profiling
+ *
+ * @function tracy.LuaTracyPlotConfig
+ * @string plotName which should be initialized
+ * @string[opt] plotFormatType "Number"|"Percentage"|"Memory", default "Number"
+ * @bool[opt] step stepwise chart, default true is stepwise
+ * @bool[opt] fill color fill, default false is no fill
+ * @number[opt] color unit32 number as BGR color, default white
+ * @treturn nil
+ */
 
+/*** Update a Tracy Plot with a value
+ *
+ * @function tracy.LuaTracyPlot
+ * @string plotName which LuaPlot should be updated (must have been initialized via LuaTracyPlotConfig)
+ * @number plotvalue the number to show on the Tracy plot
+ * @treturn nil
+ */
+```
 
+For example, lets say we wanted to plot the lua memory usage of the engine on every update:
+```lua
+if tracy and tracy.LuaTracyPlotConfig then 
+	tracy.LuaTracyPlotConfig("LuaRAM", "memory")
+end
+function widgetHandler:Update()
+	if tracy and tracy.LuaTracyPlot then 
+		tracy.LuaTracyPlot("LuaRAM", collectgarbage("count"))
+	end
+        ...
+```
+
+![image](https://github.com/user-attachments/assets/566944e0-29b5-4ce7-9cf8-d84c159aab78)
 
