@@ -38,7 +38,7 @@ In this tutorial, we will:
 ```sh
 wsl
 cd ~
-git clone https://github.com/beyond-all-reason/spring -b BAR105 --recursive
+git clone https://github.com/beyond-all-reason/spring --recursive
 ```
 
 - The Recoil repository is now cloned in WSL. You can access it in multiple ways:
