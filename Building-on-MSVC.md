@@ -21,12 +21,13 @@ git clone https://github.com/beyond-all-reason/vclibs64 vclibs64
 
 * Dont change path name of vclibs64 or cmake won´t find the libs
 
-## VCPkg (optional?)
+## VCPkg (optional?) 
 
 ```sh
 ./vcpkg install jsoncpp
 ./vcpkg install minizip
 ```
+Warning: the above mentioned commands are powershell only
 
 the main command for setting up vcpkg for handing env vars within cmake for downloadable libraries is:
 
