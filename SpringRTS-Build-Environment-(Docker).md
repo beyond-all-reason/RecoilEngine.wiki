@@ -218,3 +218,13 @@ For example:
 ```
 . /scripts/00_setup.sh -p linux-64
 ```
+
+## Github Desktop and WSL file permission changes being detected as changes
+
+If file mode changes start showing up for you in github desktop, open a WSL shell and navigate to the engine repo
+
+Then type
+```
+git config core.fileMode false
+git submodule foreach git config core.fileMode false
+```
