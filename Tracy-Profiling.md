@@ -2,9 +2,9 @@
 
 ## Preparation steps:
 
-1. Download Tracy, unzip it anywhere: https://github.com/wolfpld/tracy/releases/tag/v0.9.1
+1. Download Tracy, unzip it anywhere: https://github.com/wolfpld/tracy/releases/tag/v0.11.1
 
-2. Get the exact engine version we are currently using from https://engine-builds.beyondallreason.dev/index.html
+2. Get the tracy engine version we are currently using from https://github.com/beyond-all-reason/RecoilEngine/releases/tag/2025.04.04
 
 3. Find the exact engine version folder we are currently using in BAR/data/engine
 
@@ -102,6 +102,8 @@ Messages can be viewed and clicked in the messages tab of the Tracy UI, see:
 ## Adding Plots to Tracy. 
 
 You can plot data in an extremely accurate way (and quickly) and view it side-by-side with the traces by initializing and plotting data. 
+
+Note that initialization via `tracy.LuaTracyPlotConfig` is optional. You can just `tracy.LuaTracyPlot` if you want
 ```c
 /*** Initialize a plot in Tracy for use in debugging or profiling
  *
