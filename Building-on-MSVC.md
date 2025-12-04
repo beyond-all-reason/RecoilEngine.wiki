@@ -1,21 +1,21 @@
 ## Clone
 ```sh
-git clone --recursive https://github.com/beyond-all-reason/spring -b BAR105 spring
+git clone --recursive https://github.com/beyond-all-reason/RecoilEngine RecoilEngine
 ```
 
 If you cloned before without --recursive, you can apply --recursive with
 
 ```sh
-cd spring
+cd RecoilEngine
 git submodule update --init --recursive
 ```
 
 ### MSVC - x64
 
-Once spring is cloned.
+Once RecoilEngine is cloned.
 
 ```sh
-cd spring
+cd RecoilEngine
 git clone https://github.com/beyond-all-reason/vclibs64 vclibs64
 ```
 
@@ -32,10 +32,10 @@ Warning: the above mentioned commands are powershell only
 the main command for setting up vcpkg for handing env vars within cmake for downloadable libraries is:
 
 ```sh
-cmake -B ../spring -S . -DCMAKE_TOOLCHAIN_FILE=../vcpkg/scripts/buildsystems/vcpkg.cmake
+cmake -B ../RecoilEngine -S . -DCMAKE_TOOLCHAIN_FILE=../vcpkg/scripts/buildsystems/vcpkg.cmake
 ```
 
-Inside the `./spring` folder
+Inside the `./RecoilEngine` folder
 
 ## Dependencies
 * MSVC 2022 community edition, tested, works with almost no issues. Download and install here: https://visualstudio.microsoft.com/vs/community/
@@ -51,15 +51,15 @@ In Powershell cmd
 * `set SPRING_DATADIR=<place to where your content root is>`
 * `set SPRING_WRITEDIR=<place to where your content root is>`
 
-_E.g. your spring maps are at `E:\spring\maps`, `<place to where your content root is>` should be `E:\spring`_\
+_E.g. your RecoilEngine maps are at `E:\RecoilEngine\maps`, `<place to where your content root is>` should be `E:\RecoilEngine`_\
 _Note `set` is only needed if you launch from script, Windows environment variables dialog needs no `set`_
 
 ## Building
 * Launch cmake with `cmake-gui .`
-* Set source code to the cloned spring repository.
-* Pick the build dir separate from the main spring dir (for example `spring/build-msvc`)
-* In the CMAKELIST file in spring change (`AI_TYPES = ALL`) to (`AI_TYPES = NATIVE`).
-* Ensure that `MINGWLIBS` points to the cloned vclibs64 repository (it should already be set correct if vclibs64 was cloned to spring).
+* Set source code to the cloned RecoilEngine repository.
+* Pick the build dir separate from the main RecoilEngine dir (for example `RecoilEngine/build-msvc`)
+* In the CMAKELIST file in RecoilEngine change (`AI_TYPES = ALL`) to (`AI_TYPES = NATIVE`).
+* Ensure that `MINGWLIBS` points to the cloned vclibs64 repository (it should already be set correct if vclibs64 was cloned to RecoilEngine).
 * Under Tools, press Configure, choose MSVC 2022 / x64 when asked, then press Generate.
 * Go to the build directory and open the project file Spring.sln.
 * Find engine-legacy in the the projects list and set it to be the Startup Project
