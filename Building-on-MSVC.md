@@ -64,7 +64,7 @@ _Note `set` is only needed if you launch from script, Windows environment variab
 * Go to the build directory and open the project file Spring.sln.
 * Find engine-legacy in the the projects list and set it to be the Startup Project
 * Build the project in MSVC
-* Copy *.dll from vclibs14/dll into the builddir (Debug/Release/etc)
+* Copy *.dll from vclibs64/dll into the builddir (Debug/Release/etc)
 * Copy unitsync.dll from somewhere or just create an empty file in the builddir (Debug/Release/etc)* 
 * If you did not set the SPRING_DATADIR and SPRING_WRITEDIR env variables, copy maps, games, base and fonts from an existing spring install into builddir.
 * Launch the engine right from the debugger (MSVC environment variables (as set from the debugger menu) are broken, use some .bat script to set env variables (in case not set globally) and launch spring.exe
