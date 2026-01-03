@@ -1,3 +1,6 @@
+> [!WARNING]  
+> This page might be a bit hard to follow, if you are just starting out prefer to follow references [from the main project readme](https://github.com/beyond-all-reason/RecoilEngine/blob/master/README.markdown#compiling) before trying this method.
+
 Create a fork of or clone of the recoil engine https://github.com/beyond-all-reason/spring.git
 
 Recursively clone the submodules: `git submodule update --init --recursive`
