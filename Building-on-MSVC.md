@@ -68,3 +68,16 @@ _Note `set` is only needed if you launch from script, Windows environment variab
 * Copy unitsync.dll from somewhere or just create an empty file in the builddir (Debug/Release/etc)* 
 * If you did not set the SPRING_DATADIR and SPRING_WRITEDIR env variables, copy maps, games, base and fonts from an existing spring install into builddir.
 * Launch the engine right from the debugger (MSVC environment variables (as set from the debugger menu) are broken, use some .bat script to set env variables (in case not set globally) and launch spring.exe
+
+## Common gotchas
+
+### !archiveData.empty() assertion failure
+
+#### The cause
+
+Missing unitsync.dll prevents the engine directory from being treated as data directory.
+Happens on full clean up of the project.
+
+#### Solution
+
+Copy over unitsync.dll from somewhere else
